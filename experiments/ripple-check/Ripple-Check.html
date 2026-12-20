@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#153833">
+<title>Ripple Check · 3D printing</title><style>*{box-sizing:border-box}
+:root{--ink:#143832;--green:#006954;--accent:#d9f991;--border:#d4dfd8;--soft:#ecf4ed;--paper:#f5f6ef;--sub:#465e58;--red:#913b0d;--blue:#285f99}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[hidden]{display:none!important}.wrap{width:min(1120px,93%);margin:auto}header{background:var(--ink);color:white;padding:13px 0}
+.line,.tools,.logo,h2,.toggle,.wallHead,.barText,.analysis,.entry{display:flex;align-items:center;gap:12px}
+.line,.wallHead,.barText,.analysis,.entry{justify-content:space-between}.line,.tools,.wallHead,.analysis{flex-wrap:wrap}
+.logo{font-size:21px;letter-spacing:-.7px;font-weight:750}.tools{gap:10px 16px}
+#offline{font-size:14px;color:#eaede2}#offline:before{content:"";display:inline-block;background:var(--accent);height:8px;width:8px;margin-right:8px;border-radius:20px}
+select,button,input,.picker{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select,.picker{border-radius:8px;padding:8px 13px;border:1px solid #98aca3;background:white;font-size:14px;font-weight:620;min-height:42px;cursor:pointer}
+header select{background:#234841;color:white;border-color:#58736e}
+button:disabled,select:disabled{opacity:.57;cursor:default}select{padding-right:7px}
+button:hover:enabled,.picker:hover{background:#ecf6eb}
+button.main,.picker{background:var(--ink);color:white;border-color:var(--ink)}button.main:hover:enabled,.picker:hover{background:var(--green)}
+:focus-visible,.entry:focus-within,.picker:focus-within{outline:3px solid #2678be;outline-offset:3px}
+.hero{padding:36px 0 30px;display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:26px}
+.kicker,.status,.num{font:700 12px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.105em;color:var(--green)}h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.055em;line-height:1.08;margin:10px 0 14px}
+p{margin:9px 0 14px;color:var(--sub);font-size:15px}p:last-child{margin-bottom:0}.hero p{font-size:18px;max-width:620px}
+figure{text-align:center}#figure{width:100%;max-width:340px;display:block;margin:auto}figcaption{font-size:13px;color:var(--green);font-weight:620}
+.mode{padding:14px 19px;background:#e4eedf;border:1px solid #cfddc6;border-radius:12px;margin-bottom:18px}
+.mode.demo{background:#e8f5c5;border-color:#d5e69d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.block{padding:25px;border:1px solid var(--border);background:white;border-radius:16px;box-shadow:0 2px 3px #18312804;min-width:0}
+h2{font-size:23px;font-weight:720;letter-spacing:-.038em;line-height:1.15;margin-bottom:14px}.num{display:inline-block;background:var(--soft);padding:7px;border-radius:7px}
+h3,legend,.barText b{font-size:16px;font-weight:680;letter-spacing:-.015em;line-height:1.32}
+summary,a,.link{color:var(--green);font-size:14px;font-weight:650;cursor:pointer}summary{padding:4px 0;min-height:30px}
+#how[open]{margin-bottom:9px}
+.axis{border-top:1px solid var(--border);margin-top:16px;padding:14px 0 2px}
+.axis select{min-width:61px}.axis .tools{gap:10px}
+label{font-weight:610;font-size:14px;min-width:0}.toggle{gap:7px;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px}input{accent-color:var(--green)}
+.wall,.errs,#forecast,.analysis,.panel{margin-top:17px}
+.wall{padding:0 0 19px;border-bottom:1px solid var(--border)}
+.wallHead{margin-bottom:9px}.link{border:0;background:transparent;padding:0 4px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.three,.two,.photoControls{display:grid;gap:12px;align-items:end;grid-template-columns:1.22fr .85fr 1.15fr}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:11px}
+.entry{background:white;border:1px solid #91a69f;border-radius:8px;gap:3px;padding:0 8px;min-height:45px;margin-top:5px}
+.entry input{width:100%;border:none;outline:0;background:transparent;font-size:17px;font-weight:600;height:43px;padding:0;text-overflow:ellipsis}
+.entry:has([readonly]){background:#f1f5f1;border-color:#d6e0d9}.entry:has([aria-invalid=true]){border:2px solid #ac3d07;background:#fff2e8}
+.entry span{font-size:12px;white-space:nowrap;color:var(--sub);font-weight:500}
+.small,.guard,footer{font-size:13px;line-height:1.5;color:var(--sub)}
+#live{margin-top:21px;padding:20px;border-radius:12px;background:#edf3f0}
+#live[data-kind="freq"]{background:var(--ink);color:white}
+#live[data-kind="freq"] p{color:#e5efeb}#live[data-kind="freq"] .status{color:var(--accent)}
+#live:is([data-kind="neither"],[data-kind="bad"],[data-kind="space"]){background:#fff1df}
+#live h3{font-size:22px;letter-spacing:-.035em;margin-top:6px;line-height:1.2}
+.status{text-transform:uppercase;display:block}.big{font-size:clamp(22px,2vw,29px);font-weight:670;letter-spacing:-.03em}.big small{display:block;font-size:13px;font-weight:580;letter-spacing:0}
+.analysis{margin:20px 0 7px}.analysis span{font-size:13px;font-weight:620;color:var(--green);background:#e4f2e7;border-radius:7px;padding:3px 8px}.analysis .apart{color:var(--sub);background:#eef1ef}
+.barText{gap:8px;font-size:14px;margin:6px 0}
+.barText>i{font-style:normal;font-weight:720;color:var(--green)}.barText:last-child>i{color:var(--blue)}
+.track{flex:1;background:#eef2f1;min-width:38px;position:relative;height:9px;border-radius:6px}
+.track i{position:absolute;height:100%;background:#00836d;border-radius:8px;min-width:3px}
+.barText:last-child .track i{background:var(--blue)}
+.barText>span:last-child{text-align:right;width:43%}
+#warnings p{font-size:14px;background:#fff3dc;border-left:3px solid #c27518;padding:12px;color:#73360b;margin:14px 0}
+#forecast{background:var(--soft);padding:15px;border-radius:10px}#forecast label{display:block;margin-top:8px}
+#pred{font-weight:650}
+#limitations{margin-top:22px}#results{display:flex;flex-direction:column}.btns{margin-top:auto;padding-top:10px}
+#model,.sources{margin-top:18px}#model .grid{gap:32px}
+#setting{font-size:25px;letter-spacing:-.035em;display:block;margin-top:6px}
+.val{display:flex;gap:12px;align-items:center;margin-top:5px}.val output{white-space:nowrap;font-size:18px}input[type=range]{width:100%;height:34px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:14px}td,th{padding:11px 6px;border-bottom:1px solid var(--border)}
+td:last-child,th:last-child{text-align:right}td:first-child{font-weight:680}
+.mini{height:5px;background:#e6eeea;border-radius:4px;margin-top:5px}.mini div{height:100%;background:var(--green);border-radius:4px}
+.guard{padding:6px 10px 0;max-width:920px}.sources summary{font-size:17px}footer{padding:26px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:14px}footer summary{padding:0}footer p{font-size:12px;white-space:pre-line}
+dialog{border:none;border-radius:16px;padding:22px;color:var(--ink);max-height:92dvh;width:min(750px,95vw);max-width:95vw}
+dialog::backdrop{background:#091e1acc}dialog h2{margin:0}
+.photoControls{grid-template-columns:1fr 1fr .8fr}.picker{position:relative;display:grid;place-items:center;min-height:45px;text-align:center}.picker input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#stage{margin-top:14px;background:#122e28;border-radius:9px;overflow:hidden}
+canvas{display:block;cursor:crosshair;max-width:100%;max-height:45vh;margin:auto;touch-action:none}
+#photoState{font-weight:650}
+@media(max-width:870px){
+.grid{grid-template-columns:minmax(0,1fr)}.wrap{width:min(680px,93%)}.hero{grid-template-columns:1.55fr 1fr;gap:18px}
+#model .grid{gap:16px}#offline{display:none}.hero p{font-size:16px}
+}
+@media(max-width:620px){
+.wrap{width:93%}.hero{display:block;padding:24px 2px 19px}.hero p{margin-bottom:10px}figure{display:flex;align-items:center;gap:10px}#figure{width:65%;margin:0}figcaption{flex:1}
+h1{font-size:37px}.block{padding:18px 15px}h2{font-size:21px}.mode{padding:13px}
+.mode .tools{width:100%;justify-content:space-between;gap:8px}.mode b{font-size:14px}
+#start{width:100%}.three,.two,.photoControls{gap:9px}.three{grid-template-columns:1.23fr .78fr 1.03fr}
+.photoControls{grid-template-columns:1fr 1fr}.picker{grid-column:span 2}
+label{font-size:13px}.entry{padding:0 6px;gap:2px}.entry input{font-size:16px}.entry span{font-size:11px}
+.logo{font-size:19px;gap:8px}.logo svg{width:29px}header{padding:10px 0}#lang{padding-left:8px;max-width:125px}
+#live{padding:16px}.barText>span:last-child{width:auto;min-width:45%}.axis label{font-size:14px}
+footer{grid-template-columns:1fr}.kicker{font-size:11px}
+td,th{padding:9px 4px}td{font-size:14px}dialog{padding:16px}
+}
+@media(max-width:380px){.logo{font-size:16px}.logo svg{width:23px}.mode .tools{flex-direction:column;align-items:start}#sample{width:100%}.entry span{font-size:10px}.three{gap:6px}.entry{padding:0 4px}.entry input{letter-spacing:-.03em}.wallHead{gap:4px}.barText{font-size:13px}#lang{max-width:110px}}
+@media print{
+@page{margin:13mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important}body{background:white;font-size:11pt}
+.wrap{width:100%}header{padding:7px 0}.hero,button,#offline,#lang,#sample,details,#drift,.btns,footer,nav,dialog,.toggle,.link{display:none!important}
+.mode,.block,#model{padding:10px;margin:7px 0}h2{font-size:15pt;margin-bottom:4px}
+#live{margin-top:10px;padding:12px}.grid,#model .grid{grid-template-columns:1fr 1fr;gap:10px}
+.wallHead{margin-bottom:3px}.wall{padding-bottom:8px}.axis{padding-top:2px;margin-top:2px}
+p,td,th,label,.small,.guard{font-size:9pt;line-height:1.34}.entry input,.entry span{font-size:10pt;height:23px}.entry{min-height:25px;border:none;padding:0}.tools{gap:4px}
+#model,.block,.panel{break-inside:avoid}#live h3{font-size:14pt}.barText{font-size:9pt}.barText>span:last-child{width:57%}.val output{font-size:12pt}.analysis{margin:9px 0 3px}
+}
+</style></head>
+<body>
+<header><div class="wrap line">
+<div class="logo"><svg width="35" height="32" aria-hidden="true" viewBox="0 0 36 32"><g fill="none" stroke="#dcfb8b" stroke-width="2.8" stroke-linecap="round"><path id="wave" d="M2 9 C6 -8 12 23 19 9 S28 14 34 9"/><use href="#wave" y="7.5"/><use href="#wave" y="15"/></g></svg>Ripple Check</div>
+<div class="tools"><span id="offline" data-t="offline"></span><select id="lang" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="es">Español</option></select></div>
+</div></header>
+<main class="wrap">
+<noscript>Open this file in a browser with JavaScript enabled. The calculator works offline.</noscript>
+<section class="hero">
+<div><div class="kicker" data-t="brand"></div><h1 data-t="headline"></h1><p data-t="intro"></p></div>
+<figure><svg id="figure" viewBox="0 0 360 128" aria-hidden="true"></svg><figcaption data-t="crest"></figcaption></figure>
+</section>
+<div class="mode line">
+<div class="tools"><b id="modeName"></b>
+<select id="sample" aria-label="Example">
+<option value="" data-t="example"></option>
+<option value="demoR" data-t="demoR"></option>
+<option value="demoP" data-t="demoP"></option>
+<option value="demoB" data-t="demoB"></option>
+<option value="demoN" data-t="demoN"></option>
+<option value="demoS" data-t="demoS"></option>
+</select></div>
+<button class="main" id="start" data-t="clear"></button>
+</div>
+<div class="grid">
+<section class="block" id="measure">
+<h2><span class="num">01</span><span data-t="step1"></span></h2>
+<p data-t="guide"></p>
+<details id="how"><summary data-t="details"></summary><p data-t="hint"></p><p data-t="hint2"></p></details>
+<div class="line axis"><div class="tools"><label for="axis" data-t="axis"></label><select id="axis"><option>X</option><option>Y</option></select></div>
+<label class="toggle"><input id="pair" type="checkbox" checked><span data-t="pair"></span></label></div>
+<div id="walls"></div>
+<div class="errs">
+<h3 data-t="errTitle"></h3>
+<div class="two">
+<label><span data-t="spanErr"></span><span class="entry"><input id="e" inputmode="decimal" maxlength="10" value="0.2"><span>mm</span></span></label>
+<label><span data-t="speedErr"></span><span class="entry"><input id="s" inputmode="decimal" maxlength="8" value="2"><span>%</span></span></label>
+</div>
+<p class="small" data-t="errNote"></p></div>
+</section>
+<section class="block" id="results">
+<h2><span class="num">02</span><span data-t="step2"></span></h2>
+<div id="live" role="status" aria-atomic="true"></div>
+<div id="bars"></div>
+<div id="warnings"></div>
+<div id="forecast" hidden>
+<h3 data-t="next"></h3><label><span data-t="targetspeed"></span><span class="entry"><input id="target" inputmode="decimal" maxlength="8"><span>mm/s</span></span></label>
+<p id="pred"></p><p class="small" data-t="onlyPredict"></p></div>
+<p class="small" id="limitations" data-t="resultNote"></p>
+<div class="tools btns"><button id="save" data-t="csv"></button><button id="print" data-t="print"></button></div>
+</section>
+</div>
+<section class="block" id="model" hidden>
+<h2><span class="num">03</span><span data-t="step3"></span></h2>
+<div class="grid">
+<div><p data-t="simDesc"></p>
+<div class="two"><div><h3 data-t="candidate"></h3><strong id="setting"></strong></div>
+<label><span data-t="drift"></span><span class="val"><output id="driftLabel" for="drift"></output><input type="range" min="0" max="25" step="1" value="5" id="drift"></span></label>
+</div>
+<p class="small" data-t="design"></p>
+<p data-t="shaperNote"></p></div>
+<div>
+<h3 data-t="checkModel"></h3><p class="small" id="band"></p>
+<table><thead><tr><th data-t="type"></th><th data-t="length"></th><th data-t="remain"></th></tr></thead><tbody id="shapes"></tbody></table>
+<p data-t="maxnote" class="small"></p>
+</div>
+</div></section>
+<p class="guard" data-t="safe"></p>
+<details class="block sources"><summary data-t="more"></summary>
+<p data-t="math"></p><p data-t="math2"></p><p data-t="math3"></p>
+<h3 data-t="sources"></h3>
+<div class="tools"><a href="https://www.klipper3d.org/Resonance_Compensation.html#ringing-frequency" rel="noopener noreferrer" target="_blank" data-t="official"></a>
+<a href="https://github.com/Klipper3d/klipper/blob/master/klippy/extras/shaper_defs.py" rel="noopener noreferrer" target="_blank" data-t="shaperSource"></a>
+<a href="https://www.klipper3d.org/Measuring_Resonances.html" rel="noopener noreferrer" target="_blank" data-t="measureSource"></a></div>
+<p data-t="refNote" class="small"></p></details>
+<footer><span data-t="local"></span><details><summary data-t="footer"></summary><p>MIT License
+
+Copyright (c) 2026 Ripple Check contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</p></details></footer>
+</main>
+<dialog id="ruler" aria-labelledby="modalHeading">
+<div class="line"><h2 id="modalHeading" data-t="modalTitle"></h2><button id="cancel" data-t="cancel"></button></div>
+<p data-t="photoHelp" class="small"></p>
+<div class="photoControls"><label class="picker"><span data-t="choose"></span><input id="pic" type="file" accept="image/png,image/jpeg"></label>
+<label><span data-t="reference"></span><span class="entry"><input id="known" inputmode="decimal" maxlength="10"><span>mm</span></span></label>
+<label><span data-t="gaps"></span><span class="entry"><input id="count" inputmode="numeric" maxlength="3"></span></label></div>
+<div id="stage" hidden><canvas id="canvas" role="img"></canvas></div>
+<p id="photoState" role="status"></p>
+<div class="line"><div class="tools"><button id="undo" data-t="undo"></button><button id="resetPts" data-t="resetPts"></button></div>
+<button class="main" id="useSpan" data-t="useSpan" disabled></button></div>
+<p data-t="photoNote" class="small"></p>
+</dialog>
+<script>const words={"en": {"title": "Ripple Check", "brand": "3D PRINTING  /  WORKSHOP TOOL", "offline": "Works offline", "headline": "Is it really ringing?", "intro": "Check ripples on two printed walls to see whether a vibration could explain both. A ruler is enough. No sensor or printer connection needed.", "lang": "Language", "step1": "Measure one axis", "guide": "Use two existing prints or test bands at different steady outer-wall speeds. Match the axis, height, geometry and machine setup. Work on a finished, cool print.", "details": "How to count the gaps", "hint": "Look for fading echoes after a sharp corner that follow the shape of the edge. Skip the first one or two waves. On a steady-speed section, measure from crest to crest across several complete waves. Seven crests give six gaps.", "hint2": "Use the actual wall speed from the slicer preview or motion data. If the printer never reached that speed, the result is unreliable. On the Klipper tower, use the X or Y mark on the part. Keep the same marked axis for A and B.", "crest": "7 crests  /  6 gaps", "span": "Full span", "demo": "Example data", "manual": "Your measurements", "clear": "Start with my data", "example": "Load an example", "demoR": "Vibration", "demoP": "Fixed spacing", "demoB": "Inconclusive", "demoN": "Mismatch", "demoS": "Single wall", "noteDemo": "Illustrative numbers. Clear the example before entering measurements.", "demoWarning": "Example locked. Choose “Start with my data” to enter your own values.", "axis": "Marked axis", "pair": "Use a second wall", "wall": "Wall", "speed": "Speed", "gaps": "Full gaps", "distance": "Span", "photo": "Measure in a photo", "errTitle": "Measurement limits", "spanErr": "Total span ±", "speedErr": "Actual speed ±", "errNote": "Set plausible errors for each reading. Span error covers both endpoints together. Speed error includes any mismatch with the preview. The gap count must be exact.", "step2": "What the walls tell us", "range": "Shared frequency", "oneRange": "One-wall estimate", "pitch": "Spacing", "frequency": "Frequency", "freq": "Consistent with ringing", "freqMsg": "A single vibration rate fits both walls. The distance between ridges changed with speed. Check that the marks fade after a corner before testing input shaping.", "space": "Fixed spacing fits better", "spaceMsg": "Both walls share one ridge spacing, but the frequency ranges miss each other. Check for repeating surface or extrusion patterns and verify actual speeds before tuning.", "both": "Both explanations fit", "bothMsg": "The readings cannot separate the two patterns. Try a longer span, more precise measurements or existing samples with a wider speed difference.", "neither": "Recheck the measurements", "neitherMsg": "Neither a common vibration rate nor a common spacing fits. Check the axis, speed and gap count. Several vibration modes or changes in the machine can cause this.", "one": "One wall gives an estimate", "oneMsg": "A single wall cannot distinguish a fixed spacing from a fixed frequency. Use a second sample at a different speed before choosing a setting.", "empty": "Waiting for measurements", "emptyMsg": "Enter the actual speed, number of complete gaps and full span for each wall. If you have only one sample, turn off the second wall.", "bad": "Check highlighted values", "badMsg": "Use a positive speed and span, 1–100 whole gaps, a span error below each distance and 0–30% speed error. Enter decimals with a point or comma.", "tooFew": "With fewer than three gaps on a wall, try to measure a longer span before comparing shapers.", "close": "The speeds could be identical within the stated errors. Verify the actual speeds before drawing a conclusion.", "lo": "This estimate reaches below 25 Hz. Check frame stiffness, belts and moving mass first. Low-frequency shaping can blur details.", "broad": "The common range is too broad for a useful one-mode comparison. Check longer spans and actual speeds.", "out": "The simulation covers 25–250 Hz. Check the measurements or use a dedicated resonance test.", "extra": "Counting check", "offby": "A change of one gap on wall {wall} to {num} would allow a shared frequency. Recount against the part. Keep the original count unless you see a mistake.", "hits": "Overlap", "misses": "Separate", "hzt": "Same frequency", "mmt": "Same spacing", "singleS": "One span", "next": "Cross-check another wall", "expect": "At {speed} mm/s, {num} gaps should span {span} mm if the rate is stable.", "targetspeed": "Another known wall speed", "onlyPredict": "Prediction at this exact speed. The interval excludes the new ruler error.", "step3": "Compare input shapers", "simDesc": "Input shaping splits a move into smaller timed moves. Compare the vibration left in one simulated mode after the last pulse. Lower is better for that mode. A longer pulse train can soften fine details.", "candidate": "Test frequency", "drift": "Extra drift ±", "design": "The test setting is the midpoint of the shared range, rounded to 0.1 Hz. Extra drift expands that range to model changes in load or position.", "checkModel": "Worst modeled amplitude", "tested": "Evaluated over {band} Hz with damping from 0.075 to 0.15. No shaping = 100%.", "type": "Shaper", "length": "Duration", "remain": "Remainder", "maxnote": "Each interval brackets the worst residual amplitude in the assumed band. The lower number is a sampled maximum. The upper adds a margin for the points between samples.", "shaperNote": "For a single mode, Klipper suggests starting with MZV and comparing EI if ripples remain. Compare the same corner and a narrow gap on the two parts. Keep the sharper detail if the ripple reduction looks similar.", "safe": "This is a screening tool. Check mechanics and firmware guidance first. No machine commands are generated. Do not infer acceleration limits, print quality or material savings from these percentages.", "more": "Model and assumptions", "math": "For each wall, f = speed × gaps / span and spacing = span / gaps. We allow all values inside the entered error limits. A common rate requires overlapping frequency intervals. A common spacing requires overlapping spacing intervals. Each test checks consistency only.", "math2": "The simulation uses normalized positive pulses with design damping 0.10. Wall frequency is the observed damped frequency. The model converts it to the natural frequency for each candidate damping. The pulse times follow the usual Klipper definitions. The result is a ratio to one unit impulse at its end.", "math3": "Amplitude is the length of the sum of all pulse contributions after decay and rotation. To cover the continuous parameter range, we split it into cells and bound the change from the centre of each cell using derivative bounds. This accounts for gaps in the sampling grid only. Model error can be much larger.", "sources": "Official references", "official": "Klipper ringing guide", "shaperSource": "Shaper definitions", "measureSource": "Sensor measurements", "refNote": "Reference links go online only when opened. This independent two-speed check is separate from Klipper’s auto-calibration.", "print": "Print / Save PDF", "csv": "Save CSV", "footer": "Free to copy and adapt · MIT · v1.0", "local": "Nothing is uploaded or saved automatically. Closing or reloading clears your entries.", "modalTitle": "Photo ruler", "photoHelp": "Choose a front-on JPEG or PNG of the print. Include a known length in the same plane and direction as the ripple span. Perspective and tilted rulers cause scale errors.", "choose": "Choose photo", "reference": "Reference length", "imageAlt": "Photo for marking the reference and the ripple span", "fileErr": "Use a JPEG or PNG up to 20 MB. If it does not open, try a smaller cropped copy.", "photoStart": "Tap the first reference mark.", "photoEnd": "Tap the other end of the known length.", "photoA": "Tap the first crest of the measured span.", "photoB": "Tap the last crest of the measured span.", "photoDone": "Check that the intermediate marks line up with the crests. Edit the gap count if needed.", "photoInvalid": "Use longer spans and keep both lines parallel. Mark both ends of a known length and at least one full gap.", "photoRef": "Reference", "photoPeaks": "Ripple span", "photoNote": "Photo stays on this device. Choose a realistic span error after measuring. You can also enter the distance directly.", "useSpan": "Use this span", "undo": "Undo point", "resetPts": "Clear marks", "cancel": "Cancel", "unknown": "Unavailable", "wallLabel": "Wall {wall}", "unitGap": "gaps", "status": "Result", "bounds": "Limits", "printNote": "Illustration only. Replace both example readings before use.", "license": "License", "whatnext": "Next step", "resultNote": "The two tests allow a range of measurement error. They cannot identify a mechanical fault.", "data": "Readings", "equal": "same", "pending": "Please complete all fields first.", "short": "Less than three gaps", "countHelp": "Count spaces between peaks"}, "de": {"title": "Ripple Check", "brand": "3D-DRUCK  /  WERKSTATT", "offline": "Offline nutzbar", "headline": "Ist das wirklich Ringing?", "intro": "Prüfe, ob dieselbe Schwingung die Wellen auf zwei gedruckten Wänden erklären kann. Ein Lineal reicht. Du brauchst weder einen Sensor noch eine Verbindung zum Drucker.", "lang": "Sprache", "step1": "Eine Achse messen", "guide": "Nimm zwei vorhandene Drucke oder Testabschnitte mit unterschiedlichen, jeweils konstanten Außenwandgeschwindigkeiten. Achse, Höhe, Geometrie und Druckeraufbau sollten übereinstimmen. Miss am fertigen, abgekühlten Teil.", "details": "So zählst du die Abstände", "hint": "Achte hinter einer scharfen Ecke auf Echos, die der Kontur folgen und schwächer werden. Überspring die ersten ein oder zwei Wellen. Miss bei gleichbleibender Geschwindigkeit über mehrere ganze Wellen von Wellenberg zu Wellenberg. Sieben Wellenberge ergeben sechs Abstände.", "hint2": "Ermittle die tatsächliche Außenwandgeschwindigkeit aus der Slicer-Vorschau oder den Bewegungsdaten. Hat der Drucker das Tempo nie erreicht, ist das Ergebnis unzuverlässig. Orientiere dich beim Klipper-Testturm an der X- oder Y-Markierung auf dem Teil. Verwende für A und B dieselbe Achse.", "crest": "7 Wellenberge  /  6 Abstände", "span": "Messstrecke", "demo": "Beispieldaten", "manual": "Deine Messwerte", "clear": "Eigene Werte eingeben", "example": "Beispiel laden", "demoR": "Schwingung", "demoP": "Fester Abstand", "demoB": "Uneindeutig", "demoN": "Widerspruch", "demoS": "Eine Wand", "noteDemo": "Hier siehst du Beispielwerte. Lösche das Beispiel, bevor du eigene Messwerte eingibst.", "demoWarning": "Beispiel gesperrt. Wähle „Eigene Werte eingeben“, um deine Messwerte einzutragen.", "axis": "Markierte Achse", "pair": "Zweite Wand einbeziehen", "wall": "Wand", "speed": "Tempo", "gaps": "Ganze Abstände", "distance": "Messstrecke", "photo": "Im Foto messen", "errTitle": "Messunsicherheit", "spanErr": "Messstrecke ±", "speedErr": "Tatsächliches Tempo ±", "errNote": "Gib realistische Fehlergrenzen für deine Messungen an. Der Streckenfehler umfasst beide Endpunkte zusammen. Berücksichtige beim Tempo auch Abweichungen von der Vorschau. Die Anzahl der Abstände muss genau stimmen.", "step2": "Was die Wände zeigen", "range": "Gemeinsame Frequenz", "oneRange": "Schätzung für eine Wand", "pitch": "Wellenabstand", "frequency": "Frequenz", "freq": "Ringing ist plausibel", "freqMsg": "Eine gemeinsame Schwingungsfrequenz passt zu beiden Wänden. Der Wellenabstand hat sich mit dem Tempo verändert. Prüfe vor dem Test mit Input Shaping, ob die Wellen hinter der Ecke abklingen.", "space": "Fester Abstand passt besser", "spaceMsg": "Der Wellenabstand ist auf beiden Wänden gleich, die Frequenzbereiche liegen aber auseinander. Suche vor dem Abstimmen nach regelmäßigen Oberflächen- oder Extrusionsmustern und prüfe das tatsächliche Drucktempo.", "both": "Beide Erklärungen passen", "bothMsg": "Mit diesen Messwerten lassen sich die beiden Muster nicht unterscheiden. Miss über eine längere Strecke oder genauer. Alternativ kannst du vorhandene Proben mit größerem Tempounterschied nehmen.", "neither": "Messwerte erneut prüfen", "neitherMsg": "Weder eine gemeinsame Frequenz noch ein gemeinsamer Abstand passt. Prüfe Achse, Tempo und Anzahl der Abstände. Auch mehrere Schwingungsmoden oder Änderungen am Drucker kommen als Ursache infrage.", "one": "Eine Wand liefert eine Schätzung", "oneMsg": "An einer Wand allein lassen sich fester Abstand und feste Frequenz nicht unterscheiden. Prüfe eine zweite Probe mit anderem Tempo, bevor du eine Einstellung wählst.", "empty": "Messwerte fehlen noch", "emptyMsg": "Gib für jede Wand das tatsächliche Tempo, die Anzahl ganzer Abstände und die gesamte Messstrecke ein. Wenn du nur eine Probe hast, deaktiviere die zweite Wand.", "bad": "Markierte Werte prüfen", "badMsg": "Tempo und Messstrecke müssen positiv sein. Gib 1–100 ganze Abstände ein. Der Streckenfehler muss kleiner als jede Messstrecke sein, der Tempofehler bei 0–30 % liegen. Komma und Punkt sind als Dezimalzeichen möglich.", "tooFew": "Bei weniger als drei Abständen auf einer Wand solltest du vor dem Shaper-Vergleich über eine längere Strecke messen.", "close": "Innerhalb der Fehlergrenzen könnten beide Geschwindigkeiten gleich sein. Prüfe das tatsächliche Tempo, bevor du Schlüsse ziehst.", "lo": "Die Schätzung reicht unter 25 Hz. Prüfe zuerst Rahmensteifigkeit, Riemen und bewegte Masse. Bei niedrigen Frequenzen kann Input Shaping feine Details verwischen.", "broad": "Der gemeinsame Bereich ist für einen sinnvollen Vergleich mit nur einer Schwingungsmode zu breit. Miss über längere Strecken und prüfe das tatsächliche Tempo.", "out": "Die Simulation deckt 25–250 Hz ab. Prüfe die Messwerte oder nutze einen speziellen Resonanztest.", "extra": "Zählprobe", "offby": "Bei Wand {wall} weicht die passende Anzahl der Abstände ({num}) nur um eins ab. Zähle am Teil nach. Ändere den Wert nur bei einem tatsächlichen Zählfehler.", "hits": "Überlappung", "misses": "Getrennt", "hzt": "Gleiche Frequenz", "mmt": "Gleicher Abstand", "singleS": "Eine Messstrecke", "next": "An einer anderen Wand prüfen", "expect": "Bei stabiler Frequenz ergeben {num} Abstände mit {speed} mm/s eine Messstrecke von {span} mm.", "targetspeed": "Anderes bekanntes Wandtempo", "onlyPredict": "Die Vorhersage gilt für genau dieses Tempo. Der Fehler der neuen Messung mit dem Lineal ist noch nicht enthalten.", "step3": "Input Shaper vergleichen", "simDesc": "Input Shaping teilt eine Bewegung in kleinere, zeitlich versetzte Bewegungen auf. Vergleiche die Restschwingung nach dem letzten Impuls für eine simulierte Schwingungsmode. Je kleiner, desto besser für diese Mode. Eine längere Impulsfolge kann Details abrunden.", "candidate": "Testfrequenz", "drift": "Zusätzliche Drift ±", "design": "Die Testfrequenz liegt in der Mitte des gemeinsamen Bereichs, gerundet auf 0,1 Hz. Zusätzliche Drift erweitert den Bereich, um Änderungen der Last oder Position abzubilden.", "checkModel": "Größte Amplitude im Modell", "tested": "Berechnet für {band} Hz mit Dämpfungsgraden von 0,075 bis 0,15. Ohne Input Shaping = 100 %.", "type": "Shaper", "length": "Dauer", "remain": "Restamplitude", "maxnote": "Jedes Intervall grenzt die größte Restamplitude im angenommenen Bereich ein. Die untere Zahl ist der größte berechnete Stichprobenwert. Die obere berücksichtigt zusätzlich die Zwischenräume im Rechenraster.", "shaperNote": "Für eine einzelne Schwingungsmode empfiehlt Klipper, mit MZV zu beginnen und bei verbleibenden Wellen EI zu testen. Vergleiche an beiden Teilen dieselbe Ecke und einen schmalen Spalt. Bei ähnlich schwachen Wellen wähle die Einstellung mit den schärferen Details.", "safe": "Das Werkzeug dient der ersten Einschätzung. Prüfe zuerst die Mechanik und die Hinweise zur Firmware. Es werden keine Maschinenbefehle erzeugt. Aus den Prozentwerten lassen sich weder Beschleunigungsgrenzen noch Druckqualität oder Materialersparnis ableiten.", "more": "Modell und Annahmen", "math": "Für jede Wand gilt f = Tempo × Anzahl der Abstände / Messstrecke und Wellenabstand = Messstrecke / Anzahl der Abstände. Alle Werte innerhalb der Fehlergrenzen sind zugelassen. Eine gemeinsame Frequenz setzt überlappende Frequenzbereiche voraus, ein gemeinsamer Abstand überlappende Abstandsbereiche. Beide Tests prüfen nur, ob die Werte zusammenpassen.", "math2": "Die Simulation verwendet normierte positive Impulse für einen Dämpfungsgrad von 0,10. Die an der Wand gemessene Frequenz ist die gedämpfte Frequenz. Das Modell rechnet sie für jeden Dämpfungsgrad in die ungedämpfte Eigenfrequenz um. Die Impulszeiten folgen den üblichen Klipper-Definitionen. Als Bezugsgröße dient die Amplitude am Ende eines einzelnen Einheitsimpulses.", "math3": "Die Amplitude ist der Betrag der Summe aller Impulsbeiträge nach Abklingen und Phasendrehung. Das Modell unterteilt den gesamten Parameterbereich in Zellen. Mithilfe von Schranken für die Ableitungen begrenzt es die Abweichung vom jeweiligen Zellmittelpunkt. Das erfasst nur die Lücken im Rechenraster. Der Modellfehler kann deutlich größer sein.", "sources": "Offizielle Quellen", "official": "Klipper-Anleitung zu Ringing", "shaperSource": "Shaper-Definitionen", "measureSource": "Sensormessungen", "refNote": "Eine Internetverbindung wird erst beim Öffnen der Links genutzt. Dieser unabhängige Test mit zwei Geschwindigkeiten gehört nicht zur automatischen Kalibrierung von Klipper.", "print": "Drucken / PDF speichern", "csv": "CSV speichern", "footer": "Frei kopierbar und anpassbar · MIT · v1.0", "local": "Nichts wird hochgeladen oder automatisch gespeichert. Beim Schließen oder Neuladen gehen deine Eingaben verloren.", "modalTitle": "Foto-Lineal", "photoHelp": "Nimm eine Frontalaufnahme des Druckteils als JPEG oder PNG. Eine bekannte Länge muss in derselben Ebene und Richtung wie die Messstrecke zu sehen sein. Perspektive und schräg gehaltene Lineale verfälschen den Maßstab.", "choose": "Foto wählen", "reference": "Referenzlänge", "imageAlt": "Foto zum Markieren der Referenzlänge und der Messstrecke über die Wellen", "fileErr": "Wähle ein JPEG oder PNG bis 20 MB. Falls es sich nicht öffnen lässt, versuche es mit einer kleineren, zugeschnittenen Kopie.", "photoStart": "Tippe auf die erste Referenzmarke.", "photoEnd": "Tippe auf das andere Ende der bekannten Länge.", "photoA": "Tippe auf den ersten Wellenberg deiner Messstrecke.", "photoB": "Tippe auf den letzten Wellenberg deiner Messstrecke.", "photoDone": "Prüfe, ob die Zwischenmarken auf den Wellenbergen liegen. Passe die Anzahl der Abstände bei Bedarf an.", "photoInvalid": "Wähle längere Strecken und halte beide Linien parallel. Markiere beide Enden einer bekannten Länge und mindestens einen ganzen Wellenabstand.", "photoRef": "Referenz", "photoPeaks": "Messstrecke", "photoNote": "Das Foto bleibt auf diesem Gerät. Wähle nach dem Messen einen realistischen Streckenfehler. Du kannst die Strecke auch direkt eingeben.", "useSpan": "Strecke übernehmen", "undo": "Letzten Punkt löschen", "resetPts": "Marken löschen", "cancel": "Abbrechen", "unknown": "Nicht verfügbar", "wallLabel": "Wand {wall}", "unitGap": "Abstände", "status": "Ergebnis", "bounds": "Grenzen", "printNote": "Nur ein Beispiel. Ersetze beide Messwerte vor der Verwendung.", "license": "Lizenz", "whatnext": "Nächster Schritt", "resultNote": "Beide Tests berücksichtigen die Messunsicherheit. Sie können keinen mechanischen Fehler feststellen.", "data": "Messwerte", "equal": "gleich", "pending": "Bitte fülle zuerst alle Felder aus.", "short": "Weniger als drei Abstände", "countHelp": "Zähle die Abstände zwischen den Wellenbergen"}, "pt": {"title": "Ripple Check", "brand": "IMPRESSÃO 3D  /  FERRAMENTA DE OFICINA", "offline": "Funciona sem Internet", "headline": "É mesmo «ringing»?", "intro": "Compare as ondulações de duas paredes impressas e veja se a mesma vibração pode explicar ambas. Basta uma régua. Não precisa de sensor nem de ligação à impressora.", "lang": "Idioma", "step1": "Meça um eixo", "guide": "Use duas peças já impressas ou duas faixas de teste com velocidades constantes e diferentes na parede exterior. Mantenha o mesmo eixo, altura, geometria e configuração da impressora. Meça a peça já acabada e fria.", "details": "Como contar os intervalos", "hint": "Procure marcas que repetem o contorno de uma aresta viva e se vão esbatendo à medida que se afastam dela. Ignore a primeira ou as duas primeiras ondas. Num troço impresso a velocidade constante, meça de crista a crista ao longo de várias ondas completas. Sete cristas dão seis intervalos.", "hint2": "Consulte a velocidade real da parede na pré-visualização do laminador ou nos dados de movimento. Se a impressora não chegou a atingir essa velocidade, o resultado é pouco fiável. Na torre de teste do Klipper, guie-se pela marca X ou Y da peça. Use o mesmo eixo em A e B.", "crest": "7 cristas  /  6 intervalos", "span": "Distância total", "demo": "Dados de exemplo", "manual": "As suas medições", "clear": "Usar os meus dados", "example": "Carregar um exemplo", "demoR": "Vibração", "demoP": "Espaçamento fixo", "demoB": "Inconclusivo", "demoN": "Incompatibilidade", "demoS": "Uma parede", "noteDemo": "Valores ilustrativos. Limpe o exemplo antes de introduzir as suas medições.", "demoWarning": "Exemplo bloqueado. Selecione «Usar os meus dados» para introduzir os seus valores.", "axis": "Eixo marcado", "pair": "Usar uma segunda parede", "wall": "Parede", "speed": "Velocidade", "gaps": "Intervalos", "distance": "Distância", "photo": "Medir numa fotografia", "errTitle": "Margens de erro", "spanErr": "Distância total ±", "speedErr": "Velocidade real ±", "errNote": "Indique margens de erro realistas. O erro na distância engloba os dois extremos. O erro na velocidade inclui eventuais diferenças face à pré-visualização. A contagem dos intervalos tem de ser exata.", "step2": "O que revelam as paredes", "range": "Frequência comum", "oneRange": "Estimativa com uma parede", "pitch": "Espaçamento", "frequency": "Frequência", "freq": "Compatível com «ringing»", "freqMsg": "A mesma frequência de vibração explica as duas paredes. A distância entre cristas variou com a velocidade. Antes de testar o input shaping, confirme que as marcas se esbatem à medida que se afastam da aresta.", "space": "O espaçamento fixo explica melhor as marcas", "spaceMsg": "O espaçamento entre cristas é compatível nas duas paredes, mas os intervalos de frequência não se sobrepõem. Procure padrões repetitivos na superfície ou na extrusão e confirme as velocidades reais antes de afinar a impressora.", "both": "Ambas as hipóteses são possíveis", "bothMsg": "As medições não permitem distinguir os dois padrões. Tente medir uma distância maior, melhorar a precisão ou usar peças já impressas com velocidades mais distintas.", "neither": "Volte a verificar as medições", "neitherMsg": "As leituras não são compatíveis com uma frequência ou um espaçamento comum. Verifique o eixo, a velocidade e a contagem dos intervalos. Pode haver vários modos de vibração ou alterações na impressora.", "one": "Uma parede dá uma estimativa", "oneMsg": "Uma só parede não permite distinguir um espaçamento fixo de uma frequência fixa. Antes de escolher uma configuração, compare com outra amostra impressa a uma velocidade diferente.", "empty": "A aguardar medições", "emptyMsg": "Indique a velocidade real, o número de intervalos completos e a distância total de cada parede. Se só tiver uma amostra, desative a segunda parede.", "bad": "Verifique os valores assinalados", "badMsg": "Use valores positivos para a velocidade e a distância, 1–100 intervalos completos, um erro inferior a cada distância medida e um erro de velocidade de 0–30%. Pode usar ponto ou vírgula nos decimais.", "tooFew": "Se alguma parede tiver menos de três intervalos, tente medir uma distância maior antes de comparar os filtros.", "close": "Dentro das margens de erro indicadas, as velocidades podem ser iguais. Confirme as velocidades reais antes de tirar conclusões.", "lo": "A estimativa inclui valores abaixo de 25 Hz. Verifique primeiro a rigidez da estrutura, as correias e a massa em movimento. A compensação a baixas frequências pode reduzir a nitidez dos pormenores.", "broad": "A faixa comum é demasiado ampla para uma comparação útil com um único modo de vibração. Meça distâncias maiores e confirme as velocidades reais.", "out": "A simulação abrange 25–250 Hz. Verifique as medições ou faça um teste de ressonância específico.", "extra": "Verificar a contagem", "offby": "Se a contagem na parede {wall} variasse um intervalo e passasse para {num}, seria possível uma frequência comum. Volte a contar na peça. Só altere a contagem se confirmar um erro.", "hits": "Sobrepõem-se", "misses": "Sem sobreposição", "hzt": "Mesma frequência", "mmt": "Mesmo espaçamento", "singleS": "Uma distância", "next": "Confirme noutra parede", "expect": "A {speed} mm/s, se a frequência se mantiver, a distância para {num} intervalos deverá ser de {span} mm.", "targetspeed": "Velocidade conhecida de outra parede", "onlyPredict": "Previsão para esta velocidade exata. O intervalo exclui o erro da nova medição com a régua.", "step3": "Compare filtros de input shaping", "simDesc": "O input shaping divide um movimento em movimentos menores, com tempos definidos. Compare a vibração que resta num único modo simulado após o último impulso. Quanto menor, melhor para esse modo. Uma sequência mais longa de impulsos pode suavizar os pormenores da peça.", "candidate": "Frequência de teste", "drift": "Variação adicional ±", "design": "A frequência de teste é o ponto médio da faixa comum, arredondado a 0,1 Hz. A variação adicional alarga essa faixa para simular alterações de carga ou posição.", "checkModel": "Amplitude máxima no modelo", "tested": "Simulação na faixa de {band} Hz com amortecimento de 0,075 a 0,15. Sem filtro = 100%.", "type": "Filtro", "length": "Duração", "remain": "Residual", "maxnote": "Cada intervalo contém a amplitude residual máxima na faixa considerada. O limite inferior é o maior valor calculado nas amostras. O superior acrescenta uma margem para os pontos entre amostras.", "shaperNote": "Para um só modo, o Klipper sugere começar pelo MZV e comparar com o EI se as ondulações persistirem. Compare o mesmo canto e uma folga estreita nas duas peças. Se a redução das ondulações for semelhante, prefira a opção que preservar melhor os pormenores.", "safe": "Esta ferramenta serve para uma avaliação preliminar. Verifique primeiro a mecânica e as indicações do firmware. Não são gerados comandos para a impressora. As percentagens não permitem deduzir limites de aceleração, qualidade de impressão ou poupança de material.", "more": "Modelo e pressupostos", "math": "Em cada parede, f = velocidade × número de intervalos / distância e espaçamento = distância / número de intervalos. Consideram-se todos os valores dentro das margens de erro indicadas. Para haver uma frequência comum, os intervalos de frequência têm de se sobrepor. O mesmo se aplica ao espaçamento. Cada teste verifica apenas a compatibilidade das medições.", "math2": "A simulação usa impulsos positivos normalizados e um fator de amortecimento de projeto de 0,10. A frequência observada na parede é a frequência amortecida. O modelo converte-a na frequência natural para cada valor de amortecimento considerado. Os instantes dos impulsos seguem as definições habituais do Klipper. Compara-se a amplitude final com a de um único impulso unitário no instante final.", "math3": "A amplitude é o módulo da soma das contribuições de todos os impulsos após atenuação e rotação. Para cobrir toda a gama contínua de parâmetros, dividimo-la em células e usamos limites das derivadas para estimar a variação máxima face ao centro de cada célula. Esta margem só cobre os espaços entre os pontos da grelha de amostragem. O erro do modelo pode ser muito maior.", "sources": "Referências oficiais", "official": "Guia do Klipper sobre «ringing»", "shaperSource": "Definições dos filtros", "measureSource": "Medições com sensores", "refNote": "As referências só acedem à Internet quando abre as ligações. Este teste independente a duas velocidades é distinto da calibração automática do Klipper.", "print": "Imprimir / Guardar PDF", "csv": "Guardar CSV", "footer": "Pode copiar e adaptar livremente · MIT · v1.0", "local": "Nada é enviado ou guardado automaticamente. Ao fechar ou recarregar a página, os dados introduzidos são apagados.", "modalTitle": "Régua na fotografia", "photoHelp": "Escolha uma fotografia frontal da peça em JPEG ou PNG. Inclua uma medida conhecida no mesmo plano e na mesma direção da distância a medir entre cristas. A perspetiva e a inclinação da régua podem alterar a escala.", "choose": "Escolher fotografia", "reference": "Medida de referência", "imageAlt": "Fotografia para marcar a referência e a distância entre cristas", "fileErr": "Use um ficheiro JPEG ou PNG até 20 MB. Se não abrir, experimente uma cópia recortada mais pequena.", "photoStart": "Toque na primeira marca de referência.", "photoEnd": "Toque na outra extremidade da medida conhecida.", "photoA": "Toque na primeira crista do troço a medir.", "photoB": "Toque na última crista do troço a medir.", "photoDone": "Confirme que as marcas intermédias coincidem com as cristas. Se necessário, corrija a contagem dos intervalos.", "photoInvalid": "Use distâncias maiores e mantenha as duas linhas paralelas. Marque as extremidades de uma medida conhecida e pelo menos um intervalo completo.", "photoRef": "Referência", "photoPeaks": "Distância entre cristas", "photoNote": "A fotografia fica neste dispositivo. Após a medição, indique uma margem de erro realista para a distância. Também pode introduzir a distância diretamente.", "useSpan": "Usar esta distância", "undo": "Anular último ponto", "resetPts": "Limpar marcas", "cancel": "Cancelar", "unknown": "Indisponível", "wallLabel": "Parede {wall}", "unitGap": "intervalos", "status": "Resultado", "bounds": "Limites", "printNote": "Exemplo ilustrativo. Substitua as duas medições de exemplo antes de usar.", "license": "Licença", "whatnext": "Passo seguinte", "resultNote": "Os dois testes admitem uma margem de erro nas medições. Não permitem identificar uma avaria mecânica.", "data": "Medições", "equal": "igual", "pending": "Preencha primeiro todos os campos.", "short": "Menos de três intervalos", "countHelp": "Conte os espaços entre cristas"}, "es": {"title": "Ripple Check", "brand": "IMPRESIÓN 3D  /  HERRAMIENTA DE TALLER", "offline": "Funciona sin conexión", "headline": "¿Es realmente «ringing»?", "intro": "Compara las ondulaciones de dos paredes impresas para ver si una misma vibración podría explicar ambas. Basta con una regla. No necesitas un sensor ni conectarte a la impresora.", "lang": "Idioma", "step1": "Mide un solo eje", "guide": "Usa dos piezas ya impresas o dos franjas de prueba con distintas velocidades constantes de pared exterior. Mantén el mismo eje, altura, geometría y configuración de la impresora. Espera a que termine la impresión y se enfríe la pieza.", "details": "Cómo contar los intervalos", "hint": "Busca ecos que repitan el contorno de una esquina marcada y se atenúen al alejarse de ella. Omite las primeras una o dos ondas. En un tramo de velocidad constante, mide de cresta a cresta abarcando varias ondas completas. Siete crestas delimitan seis intervalos.", "hint2": "Consulta la velocidad real de la pared en la vista previa del laminador o en los datos de movimiento. Si la impresora no alcanzó esa velocidad, el resultado será poco fiable. En la torre de Klipper, guíate por la marca X o Y de la pieza. Usa el mismo eje marcado para A y B.", "crest": "7 crestas  /  6 intervalos", "span": "Distancia total", "demo": "Datos de ejemplo", "manual": "Tus mediciones", "clear": "Usar mis datos", "example": "Cargar ejemplo", "demoR": "Vibración", "demoP": "Separación fija", "demoB": "Sin conclusión", "demoN": "Discrepancia", "demoS": "Una pared", "noteDemo": "Son datos ilustrativos. Borra el ejemplo antes de introducir tus mediciones.", "demoWarning": "Ejemplo bloqueado. Elige «Usar mis datos» para introducir tus valores.", "axis": "Eje marcado", "pair": "Usar otra pared", "wall": "Pared", "speed": "Velocidad", "gaps": "Intervalos completos", "distance": "Distancia", "photo": "Medir en una foto", "errTitle": "Márgenes de error", "spanErr": "Distancia total ±", "speedErr": "Velocidad real ±", "errNote": "Estima el error de cada medición. El error de distancia incluye ambos extremos en conjunto. El de velocidad incluye cualquier diferencia con la vista previa. El número de intervalos debe ser exacto.", "step2": "Qué indican las paredes", "range": "Frecuencia común", "oneRange": "Estimación con una pared", "pitch": "Separación", "frequency": "Frecuencia", "freq": "Compatible con «ringing»", "freqMsg": "Una misma frecuencia de vibración encaja con ambas paredes. La separación entre crestas cambió con la velocidad. Antes de probar la compensación de vibraciones, comprueba que las marcas se atenúen al alejarse de la esquina.", "space": "Encaja mejor una separación fija", "spaceMsg": "Las crestas mantienen la misma separación, pero los rangos de frecuencia no coinciden. Busca patrones repetitivos en la superficie o en la extrusión y verifica las velocidades reales antes de hacer ajustes.", "both": "Ambas explicaciones encajan", "bothMsg": "Estas mediciones no permiten distinguir los dos patrones. Prueba a medir una distancia mayor, a medir con más precisión o a usar piezas ya impresas con una diferencia de velocidad más amplia.", "neither": "Revisa las mediciones", "neitherMsg": "No encaja una frecuencia común ni una separación común. Revisa el eje, la velocidad y el número de intervalos. Puede haber varios modos de vibración o cambios en la impresora.", "one": "Estimación con una pared", "oneMsg": "Una sola pared no permite distinguir una separación fija de una frecuencia fija. Usa una segunda muestra a otra velocidad antes de elegir un ajuste.", "empty": "Faltan mediciones", "emptyMsg": "Introduce la velocidad real, el número de intervalos completos y la distancia total de cada pared. Si solo tienes una muestra, desactiva la segunda pared.", "bad": "Revisa los valores resaltados", "badMsg": "Usa valores positivos de velocidad y distancia, entre 1 y 100 intervalos completos, un error de distancia inferior a cada distancia y un error de velocidad del 0 al 30 %. Puedes usar punto o coma decimal.", "tooFew": "Si hay menos de tres intervalos en una pared, intenta medir una distancia mayor antes de comparar filtros.", "close": "Con los márgenes de error indicados, las velocidades podrían ser idénticas. Verifica las velocidades reales antes de sacar conclusiones.", "lo": "La estimación baja de 25 Hz. Revisa primero la rigidez del bastidor, las correas y la masa en movimiento. La compensación a baja frecuencia puede difuminar detalles.", "broad": "El rango común es demasiado amplio para comparar un solo modo de vibración. Mide distancias mayores y verifica las velocidades reales.", "out": "La simulación cubre de 25 a 250 Hz. Revisa las mediciones o realiza una prueba específica de resonancia.", "extra": "Recuento de intervalos", "offby": "Si al sumar o restar un intervalo en la pared {wall} obtuvieras {num}, encajaría una frecuencia común. Vuelve a contar en la pieza. Conserva el valor original salvo que detectes un error.", "hits": "Coinciden", "misses": "Sin coincidencia", "hzt": "Misma frecuencia", "mmt": "Misma separación", "singleS": "Una distancia", "next": "Comprueba otra pared", "expect": "A {speed} mm/s, si la frecuencia se mantiene, la distancia para {num} intervalos debería ser de {span} mm.", "targetspeed": "Otra velocidad de pared conocida", "onlyPredict": "Predicción a esta velocidad exacta. El rango no incluye el error de la nueva medición con regla.", "step3": "Compara filtros de vibración", "simDesc": "La compensación de vibraciones («input shaping») divide un movimiento en otros más pequeños y sincronizados. Compara la vibración que queda en un modo simulado tras el último pulso. Cuanto menos quede, mejor para ese modo. Una secuencia más larga puede suavizar detalles finos.", "candidate": "Frecuencia de prueba", "drift": "Variación extra ±", "design": "El ajuste de prueba es el punto medio del rango común, redondeado a 0,1 Hz. La variación extra amplía ese rango para simular cambios de carga o posición.", "checkModel": "Amplitud máxima simulada", "tested": "Evaluación en {band} Hz con amortiguamiento de 0,075 a 0,15. Sin filtro = 100 %.", "type": "Filtro", "length": "Duración", "remain": "Amplitud residual", "maxnote": "Cada intervalo acota la amplitud residual máxima en la banda indicada. El valor inferior es el máximo de las muestras. El superior añade un margen para los puntos entre muestras.", "shaperNote": "Para un solo modo, Klipper sugiere empezar con MZV y comparar con EI si quedan ondulaciones. Compara la misma esquina y una ranura estrecha en ambas piezas. Si la reducción de las ondas es similar, elige el filtro que conserve mejor los detalles.", "safe": "Esta herramienta ofrece una primera orientación. Revisa antes la mecánica y la documentación del firmware. No se generan comandos para la impresora. Estos porcentajes no permiten deducir límites de aceleración, calidad de impresión ni ahorro de material.", "more": "Modelo y supuestos", "math": "En cada pared, f = velocidad × intervalos / distancia y separación = distancia / intervalos. Se admiten todos los valores dentro de los márgenes de error indicados. Para que haya una frecuencia común, los rangos de frecuencia deben solaparse. Lo mismo se aplica a la separación. Cada prueba comprueba solo la compatibilidad.", "math2": "La simulación usa pulsos positivos normalizados con un amortiguamiento de diseño de 0,10. La frecuencia medida en la pared es la frecuencia amortiguada observada. El modelo la convierte en frecuencia natural para cada valor de amortiguamiento. Los tiempos de los pulsos siguen las definiciones habituales de Klipper. El resultado se expresa con respecto a la amplitud al final de un único impulso unitario.", "math3": "La amplitud es la magnitud de la suma de las contribuciones de todos los pulsos tras su atenuación y rotación. Para cubrir el rango continuo de parámetros, lo dividimos en celdas y usamos cotas de las derivadas para limitar el cambio respecto al centro de cada celda. Esto solo cubre los espacios entre muestras. El error del modelo puede ser mucho mayor.", "sources": "Referencias oficiales", "official": "Guía de Klipper sobre «ringing»", "shaperSource": "Definiciones de los filtros", "measureSource": "Medición con sensores", "refNote": "Los enlaces solo se conectan a internet al abrirlos. Esta prueba independiente a dos velocidades es distinta de la calibración automática de Klipper.", "print": "Imprimir / Guardar PDF", "csv": "Guardar CSV", "footer": "Puedes copiar y adaptar la herramienta · MIT · v1.0", "local": "No se envía ni se guarda nada automáticamente. Al cerrar o recargar la página se borran tus datos.", "modalTitle": "Regla fotográfica", "photoHelp": "Elige una foto frontal de la pieza en JPEG o PNG. Incluye una longitud conocida en el mismo plano y dirección que la distancia entre las crestas. La perspectiva y las reglas inclinadas causan errores de escala.", "choose": "Elegir foto", "reference": "Longitud de referencia", "imageAlt": "Foto para marcar la referencia y la distancia entre crestas", "fileErr": "Usa un JPEG o PNG de hasta 20 MB. Si no se abre, prueba con una copia recortada más pequeña.", "photoStart": "Toca la primera marca de referencia.", "photoEnd": "Toca el otro extremo de la longitud conocida.", "photoA": "Toca la primera cresta del tramo que vas a medir.", "photoB": "Toca la última cresta del tramo que vas a medir.", "photoDone": "Comprueba que las marcas intermedias coincidan con las crestas. Ajusta el número de intervalos si hace falta.", "photoInvalid": "Mide tramos más largos y mantén ambas líneas paralelas. Marca los dos extremos de una longitud conocida y al menos un intervalo completo.", "photoRef": "Referencia", "photoPeaks": "Distancia entre crestas", "photoNote": "La foto se queda en este dispositivo. Tras medir, indica un margen de error realista para la distancia. También puedes introducir la distancia directamente.", "useSpan": "Usar esta distancia", "undo": "Deshacer punto", "resetPts": "Borrar marcas", "cancel": "Cancelar", "unknown": "No disponible", "wallLabel": "Pared {wall}", "unitGap": "intervalos", "status": "Resultado", "bounds": "Límites", "printNote": "Ejemplo ilustrativo. Sustituye ambas mediciones de ejemplo antes de usar la herramienta.", "license": "Licencia", "whatnext": "Siguiente paso", "resultNote": "Ambas pruebas admiten un margen de error en las mediciones. No permiten identificar una avería mecánica.", "data": "Mediciones", "equal": "igual", "pending": "Primero completa todos los campos.", "short": "Menos de tres intervalos", "countHelp": "Cuenta los espacios entre crestas"}};
+ /* Ripple Check 1.0, MIT. All estimates are for a single linear mode.
+   Internal units: millimetres, seconds, Hz, dimensionless amplitude. */
+'use strict';
+const Core = (() => {
+  const tau = 2*Math.PI;
+  const demos = {
+    demoR:[100,6,12.14,80,6,9.71],
+    demoP:[100,6,12.14,80,6,12.14],
+    demoB:[100,6,12.14,98,6,12.04],
+    demoN:[100,6,12.14,80,5,9.71],
+    demoS:[100,6,12.14]
+  };
+  function parse(x) {
+    const s=String(x).trim().replace(',','.');
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)||s.length>15) return NaN;
+    return Number(s);
+  }
+  const overlap = (a,b) => {
+    const lo=Math.max(a[0],b[0]), hi=Math.min(a[1],b[1]);
+    return lo<=hi+1e-12*Math.max(lo,hi)?[lo,Math.max(hi,lo)]:null;
+  };
+  function read(v,n,x,e,s) {
+    const V=[v*(1-s/100),v*(1+s/100)], P=[(x-e)/n,(x+e)/n];
+    return {v,n,x,V,P,F:[V[0]/P[1],V[1]/P[0]],pitch:x/n,hz:v*n/x};
+  }
+  // Errors are bounds on the full span and on speed, with exact integer N.
+  function analyze(input) {
+    const errors=[],missing=[];
+    function val(key,fn) {
+      if(input[key]==null||!String(input[key]).trim()) { missing.push(key);return NaN; }
+      const n=parse(input[key]); if(!Number.isFinite(n)||!fn(n))errors.push(key);
+      return n;
+    }
+    const e=val('e',x=>x>=0&&x<=1000),s=val('s',x=>x>=0&&x<=30);
+    let list=(input.pair?['A','B']:['A']).map(j=>{
+      let v=val('v'+j,x=>x>=.01&&x<=10000),n=val('n'+j,x=>Number.isInteger(x)&&x>=1&&x<=100),
+          x=val('x'+j,x=>x>=.01&&x<=10000);
+      if(x<=e){errors.push('e','x'+j);}
+      return read(v,n,x,e,s);
+    });
+    if(errors.length||missing.length)return {kind:errors.length?'bad':'empty',errors,missing};
+    let [a,b]=list, F=b?overlap(a.F,b.F):a.F, P=b?overlap(a.P,b.P):a.P;
+    let kind=!b?'one':F?(P?'both':'freq'):(P?'space':'neither');
+    let notes=[],alternate=[];
+    const setting=F?Math.round((F[0]+F[1])*5)/10:null;
+    if(list.some(x=>x.n<3))notes.push('tooFew');
+    if(b&&overlap(a.V,b.V))notes.push('close');
+    if(F&&(kind==='freq'||kind==='one')) {
+      if(F[0]<25)notes.push('lo');
+      if(F[1]>250)notes.push('out');
+      if(F[1]-F[0]>.25*setting)notes.push('broad');
+    }
+    if(kind==='neither')for(let i=0;i<2;i++) {
+      let x=list[i];
+      for(let diff of [-1,1]){
+        const n=x.n+diff;
+        if(n>=1&&n<=100&&overlap(read(x.v,n,x.x,e,s).F,list[1-i].F))
+          alternate.push({wall:i?'B':'A',num:n});
+      }
+    }
+    return {kind,errors,missing,list,e,s,F,P,setting,notes,alternate,canModel:kind==='freq'&&!notes.length};
+  }
+  // Evaluated EI design at damping .10, tolerance .05. Standard definitions
+  // and firmware reference are documented in the guide.
+  function pulses(type,freq) {
+    const a=Math.sqrt(.99),T=1/(freq*a),k=Math.exp(-.1*Math.PI/a),m=k**.75;
+    const types={
+      ZV:[[1,k],[0,.5]], MZV:[[1,Math.SQRT2*m,m*m],[0,.375,.75]],
+      ZVD:[[1,2*k,k*k],[0,.5,1]], EI:[[.35488138,.45299809,.19212053],[0,.5046975755,1]]
+    };
+    const [weights,times]=types[type], z=weights.reduce((a,b)=>a+b,0);
+    const t=times.map(s=>s*T),w=weights.map(s=>s/z),end=t[t.length-1];
+    return {type,w,t,end,delta:t.map(x=>tau*(end-x))};
+  }
+  // f is the natural frequency. Damped cycles per second on a wall are f*sqrt(1-d²).
+  function residual(shape,f,d) {
+    let x=0,y=0,omega=f*Math.sqrt(1-d*d);
+    for(let i=0;i<shape.w.length;i++){
+      const s=shape.delta[i],v=shape.w[i]*Math.exp(-f*d*s);
+      x+=v*Math.cos(omega*s);y+=v*Math.sin(omega*s);
+    }
+    return Math.hypot(x,y);
+  }
+  function bracket(shape,lo,hi) {
+    // At a fixed observed frequency r, phase is independent of damping.
+    // The absolute derivatives of the complex sum in r and d are bounded by
+    // sum(w*delta)/sqrt(1-d²) and r*sum(w*delta)/(1-d²)^(3/2).
+    const dl=.075,du=.15,a=Math.sqrt(1-du*du);
+    const L=shape.delta.reduce((x,b,i)=>x+b*shape.w[i],0);
+    let lower=0, upper=0;
+    function evaluate(r,d){return residual(shape,r/Math.sqrt(1-d*d),d);}
+    for (let r of [lo,hi]) for(let d of [dl,du])lower=Math.max(lower,evaluate(r,d));
+    function visit(r,d,h,k,level) {
+      const z=evaluate(r,d),cap=z+L*(h/a+(r+h)*k/(a**3));
+      lower=Math.max(z,lower);
+      if(cap<=lower)return;
+      if(level===0||cap<=lower+.00065){upper=Math.max(upper,cap);return;}
+      if(h>=k*(r+h)/(a*a)) {
+        visit(r-h/2,d,h/2,k,level-1);visit(r+h/2,d,h/2,k,level-1);
+      }else{
+        visit(r,d-k/2,h,k/2,level-1);visit(r,d+k/2,h,k/2,level-1);
+      }
+    }
+    visit((hi+lo)/2,(dl+du)/2,(hi-lo)/2,(du-dl)/2,21);
+    return {lower:Math.max(0,lower-1e-12),upper:Math.min(1,Math.max(lower,upper)+1e-12)};
+  }
+  function compare(a,drift){
+    if(!a.canModel||!Number.isFinite(drift)||drift<0||drift>25)return null;
+    const lo=a.F[0]*(1-drift/100),hi=a.F[1]*(1+drift/100);
+    const rows=['ZV','MZV','ZVD','EI'].map(type=>{
+      const shape=pulses(type,a.setting);
+      return {...shape,...bracket(shape,lo,hi)};
+    });
+    return {lo,hi,drift,rows};
+  }
+  function photo(points,ref,n) {
+    if(points.length!==4||!Number.isFinite(ref)||ref<.1||ref>10000||!Number.isInteger(n)||n<1||n>100)return null;
+    const [p,q,r,s]=points,a=q.x-p.x,b=q.y-p.y,c=s.x-r.x,d=s.y-r.y;
+    const scale=Math.hypot(a,b),length=Math.hypot(c,d);
+    const distance=ref*length/scale;
+    // Coordinates in canvas pixels. Require approximate collinearity of directions.
+    if(scale<45||length<Math.max(35,5*n)||Math.abs(a*c+b*d)<.985*scale*length||
+      !(distance>=.01&&distance<=10000))return null;
+    return {distance,n};
+  }
+  return {parse,demos,analyze,pulses,residual,bracket,compare,photo};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Core;
+
+
+ const $=id=>document.getElementById(id);
+let lang=Object.hasOwnProperty.call(words,navigator.language.slice(0,2))?navigator.language.slice(0,2):'en';
+const tr=(k,v={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]);
+const format=(n,k=2)=>n.toLocaleString(lang,{minimumFractionDigits:k,maximumFractionDigits:k,useGrouping:false});
+const numstr=n=>String(n).replace('.',lang==='en'?'.':',');
+function range([a,b],k=2){
+  if(a===b)return format(a,k);
+  const x=10**k;
+  return format(Math.floor(a*x)/x,k)+' – '+format(Math.ceil(b*x)/x,k);
+}
+function wall(j) {
+  function field(key,t,u) {
+    return '<label><span data-t="'+t+'"></span><span class="entry"><input autocomplete="off" maxlength="10" inputmode="'+(u?'decimal':'numeric')+'" id="'+key+j+'" placeholder="—"><span>'+u+'</span></span></label>';
+  }
+  return '<section class="wall" id="row'+j+'" aria-labelledby="label'+j+'"><div class="wallHead"><h3 id="label'+j+'"></h3><button class="link" id="photo'+j+'" data-t="photo"></button></div><div class="three">'+
+    field('v','speed','mm/s')+field('n','gaps','')+field('x','distance','mm')+'</div></section>';
+}
+$('walls').innerHTML=wall('A')+wall('B');
+function wave(){
+  let paths='',marks='';
+  for(let j=0;j<7;j++){
+    let p=[];
+    for(let i=0;i<337;i++){
+      const y=43+j*5.6-Math.cos((i-24)*Math.PI/24)*30*Math.exp(-i/240);
+      p.push((i?'L':'M')+(i+12)+' '+y.toFixed(2));
+    }
+    paths+='<path d="'+p.join(' ')+'" fill="none" stroke="#006554" stroke-width="1.7" opacity="'+(1-.08*j)+'"/>';
+    const x=36+48*j,y=43-30*Math.exp(-(x-12)/240);
+    marks+='<path d="M'+x+' '+(y+3)+' V111" stroke="#5d8276" stroke-dasharray="2 4"/><circle cx="'+x+'" cy="'+y+'" r="4.3" fill="#143832" stroke="white" stroke-width="1.2"/>';
+  }
+  $('figure').innerHTML=paths+marks+'<path d="M36 109 v10 M36 114 H324 M324 109v10" fill="none" stroke="#153833" stroke-width="1.6"/>'+Array.from({length:6},(_,j)=>'<text x="'+(60+j*48)+'" y="108" text-anchor="middle" fill="#143832" font-size="12" font-weight="650">'+(j+1)+'</text>').join('');
+}
+wave();
+const ids=['vA','nA','xA','vB','nB','xB'];
+const inputs=ids.concat(['e','s','target','drift']);
+let demo='demoR',axis='X',draft={},result,simulation;
+function snapshot(){
+  return Object.assign({pair:$('pair').checked},Object.fromEntries(inputs.map(id=>[id,$(id).value])));
+}
+function setMode(){
+  $('sample').value=demo;
+  $('modeName').textContent=tr(demo?'demo':'manual');
+  document.querySelector('.mode').classList.toggle('demo',!!demo);
+  $('start').hidden=!demo;
+  $('sample').setAttribute('aria-label',tr('example'));
+  $('pair').disabled=!!demo;
+  for(let id of ids) {
+    $(id).readOnly=!!demo;
+    $(id).title=demo?tr('demoWarning'):'';
+  }
+  for(let j of ['A','B']){
+    $('label'+j).textContent=tr('wallLabel',{wall:j});
+    $('photo'+j).hidden=!!demo;
+    $('photo'+j).setAttribute('aria-label',tr('photo')+' · '+tr('wallLabel',{wall:j}));
+  }
+}
+function restore(){
+  const v=Core.demos[demo];
+  const state=demo?Object.assign({pair:v.length===6,target:80},Object.fromEntries(ids.map((id,i)=>[id,v[i]??'']))):draft[axis]||{};
+  $('pair').checked=state.pair??true;
+  for(let k of inputs)$(k).value=numstr(state[k]??({e:.2,s:2,drift:5}[k]??''));
+  setMode();update();
+}
+function locale(){
+  document.documentElement.lang=lang;
+  $('lang').value=lang;
+  for(let el of document.querySelectorAll('[data-t]'))el.textContent=tr(el.dataset.t);
+  $('lang').setAttribute('aria-label',tr('lang'));
+  $('canvas').setAttribute('aria-label',tr('imageAlt'));
+  for(let k of inputs)if(Number.isFinite(Core.parse($(k).value)))$(k).value=numstr(Core.parse($(k).value));
+  setMode();update();
+}
+function panel(a,key,unit,title,over){
+  const values=a.list.map(v=>v[key]);
+  const m=Math.min(...values.map(v=>v[0])),M=Math.max(...values.map(v=>v[1]));
+  const padding=Math.max((M-m)*.08,(M+m)*.008);
+  const width=M-m+padding*2;
+  const tag=a.list.length===1?'singleS':over?'hits':'misses';
+  return '<div class="panel"><div class="analysis"><h3>'+tr(title)+'</h3><span class="'+(tag==='misses'?'apart':'')+'">'+tr(tag)+'</span></div>'+
+    values.map(([l,h],i)=>'<div class="barText"><i>'+(i?'B':'A')+'</i><div aria-hidden="true" class="track"><i style="left:'+(100*(l-m+padding)/width)+'%;width:'+(100*(h-l)/width)+'%"></i></div><span>'+range([l,h],key==='F'?2:3)+' '+unit+'</span></div>').join('')+'</div>';
+}
+function forecast(){
+  if(!result||result.kind!=='one')return;
+  const speed=Core.parse($('target').value),n=result.list[0].n;
+  const valid=speed>=.01&&speed<=10000;
+  $('target').setAttribute('aria-invalid',!!$('target').value&&!valid?'true':'false');
+  $('pred').textContent=valid?tr('expect',{speed:numstr(speed),num:n,span:range([n*speed/result.F[1],n*speed/result.F[0]])}):tr('pending');
+}
+function model(){
+  simulation=Core.compare(result,Number($('drift').value));
+  $('model').hidden=!simulation;
+  if(!simulation){$('shapes').innerHTML='';return;}
+  const {lo,hi,rows,drift}=simulation;
+  $('setting').textContent=format(result.setting,1)+' Hz';
+  $('driftLabel').textContent=drift+'%';
+  $('band').textContent=tr('tested',{band:range([lo,hi])});
+  $('shapes').innerHTML=rows.map(s=>'<tr><td>'+s.type+'</td><td>'+format(1000*s.end,2)+' ms</td><td>'+range([100*s.lower,100*s.upper],1)+'%<div aria-hidden="true" class="mini"><div style="width:'+(s.upper*100)+'%"></div></div></td></tr>').join('');
+}
+function update(){
+  const data=snapshot(), a=result=Core.analyze(data), k=a.kind;
+  $('rowB').hidden=!data.pair;
+  for(let el of ids.concat(['e','s']))$(el).setAttribute('aria-invalid',a.errors.includes(el)?'true':'false');
+  $('live').dataset.kind=k;
+  let content='<span class="status">'+tr(demo?'demo':'status')+' · '+axis+'</span><h3>'+tr(k)+'</h3><p>'+tr(k+'Msg')+'</p>';
+  const main=k==='one'||k==='freq'?a.F:k==='space'?a.P:null;
+  if(main) content+='<div class="big"><small>'+tr(k==='one'?'oneRange':k==='freq'?'range':'pitch')+'</small>'+range(main,k==='space'?3:2)+(k==='space'?' mm':' Hz')+'</div>';
+  $('live').innerHTML=content;
+  $('bars').innerHTML=!a.list?'':panel(a,'F','Hz',data.pair?'hzt':'frequency',a.F)+panel(a,'P','mm',data.pair?'mmt':'pitch',a.P);
+  $('warnings').innerHTML=!a.list?'':a.notes.map(t=>'<p>'+tr(t)+'</p>').join('')+
+    (a.alternate.length?'<h3>'+tr('extra')+'</h3>'+a.alternate.map(q=>'<p>'+tr('offby',q)+'</p>').join(''):'');
+  $('forecast').hidden=k!=='one';
+  $('limitations').hidden=!a.list;
+  $('save').disabled=$('print').disabled=!a.list;
+  forecast();model();
+}
+function exportCSV(){
+  const a=result;if(!a.list)return;
+  // All fields are fixed identifiers or parsed finite numbers.
+  let rows=[['source','axis','wall','speed_mm_s','gaps','span_mm','speed_error_percent','span_error_mm','rate_hz','rate_low_hz','rate_high_hz','pitch_mm','pitch_low_mm','pitch_high_mm','result','common_low_hz','common_high_hz','common_low_mm','common_high_mm']];
+  a.list.forEach((v,i)=>rows.push([demo?'example':'manual',axis,i?'B':'A',v.v,v.n,v.x,a.s,a.e,v.hz,...v.F,v.pitch,...v.P,a.kind,...(a.list.length>1&&a.F||['','']),...(a.list.length>1&&a.P||['',''])]));
+  if(simulation){
+    rows.push([],['model_only','setting_hz','extra_drift_percent','band_min_hz','band_max_hz','damping_min','damping_max','duration_ms','worst_amplitude_percent_lower','worst_amplitude_percent_upper']);
+    for(let s of simulation.rows)rows.push([s.type,a.setting,simulation.drift,simulation.lo,simulation.hi,.075,.15,s.end*1000,s.lower*100,s.upper*100]);
+  }
+  const csv=rows.map(row=>row.map(x=>typeof x==='number'?Number(x.toPrecision(14)):x).join(',')).join('\r\n')+'\r\n';
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.href=url;link.download='Ripple-Check-'+axis+(demo?'-example':'')+'.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+$('save').onclick=exportCSV;$('print').onclick=()=>window.print();
+$('lang').onchange=ev=>{lang=ev.target.value;locale();};
+$('axis').onchange=ev=>{if(!demo)draft[axis]=snapshot();axis=ev.target.value;restore();};
+$('start').onclick=()=>{demo='';restore();$('vA').focus();};
+$('sample').onchange=ev=>{if(!demo)draft[axis]=snapshot();demo=ev.target.value;restore();};
+for(let id of ids.concat(['e','s','pair']))$(id).oninput=update;
+$('drift').oninput=model;$('target').oninput=forecast;
+restore();locale();
+
+
+/* All image data stays in browser memory. Only the derived span and count enter the form. */
+(()=>{
+  let points=[],img=null,serial=0,wallId='A',err='',pending=null,drag=null;
+  const canvas=$('canvas'),ctx=canvas.getContext('2d'),dlg=$('ruler');
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function paint(cursor){
+    if(!img)return;
+    const W=canvas.width,H=canvas.height,unit=W/(canvas.getBoundingClientRect().width||W);
+    ctx.drawImage(img,0,0,W,H);
+    const pts=points.slice();
+    if(cursor)pts[drag?.index??pts.length]=cursor;
+    function segment(a,b,c,full=true){
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle='#101e29';ctx.lineWidth=(full?4:2.4)*unit;ctx.stroke();
+      ctx.strokeStyle=c;ctx.lineWidth=(full?2:1.2)*unit;ctx.stroke();
+    }
+    const n=Core.parse($('count').value);
+    for(let i=0;i<pts.length;i+=2){
+      const a=pts[i],b=pts[i+1],color=i?'#d8ff72':'#51e4ff';
+      if(b){
+        segment(a,b,color);
+        if(i===2&&Number.isInteger(n)&&n>=1&&n<=100){
+          const l=dist(a,b)||1,dx=unit*(b.x-a.x)/l,dy=unit*(b.y-a.y)/l;
+          for(let j=1;j<n;j++){
+            const x=a.x+(b.x-a.x)*j/n,y=a.y+(b.y-a.y)*j/n;
+            segment({x:x-10*dy,y:y+10*dx},{x:x+10*dy,y:y-10*dx},color,false);
+          }
+        }
+      }
+      for(const p of [a,b])if(p){
+        ctx.beginPath();ctx.arc(p.x,p.y,5*unit,0,2*Math.PI);
+        ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#142521';ctx.lineWidth=1.6*unit;ctx.stroke();
+      }
+    }
+    if(cursor){
+      let r=Math.min(48*unit,H*.26,W*.18),cx=cursor.x<W/2?W-r-6*unit:r+6*unit,cy=r+6*unit;
+      ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+      ctx.fillStyle='#19302d';ctx.fill();
+      ctx.drawImage(img,cx-3*cursor.x,cy-3*cursor.y,3*W,3*H);
+      segment({x:cx-r,y:cy},{x:cx+r,y:cy},'#e7ff83',false);
+      segment({x:cx,y:cy-r},{x:cx,y:cy+r},'#e7ff83',false);
+      ctx.restore();
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.lineWidth=2*unit;ctx.strokeStyle='white';ctx.stroke();
+    }
+  }
+  function refresh(){
+    $('stage').hidden=!img;
+    paint(null);
+    const ref=Core.parse($('known').value),n=Core.parse($('count').value);
+    pending=Core.photo(points,ref,n);
+    $('useSpan').disabled=!pending;
+    $('resetPts').disabled=$('undo').disabled=!points.length;
+    const stage=['photoStart','photoEnd','photoA','photoB'][points.length];
+    $('photoState').textContent=err?tr(err):!img?'':stage?tr(stage):!(ref>=.1&&ref<=10000&&Number.isInteger(n)&&n>=1&&n<=100)?tr('pending'):!pending?tr('photoInvalid'):
+      tr('photoPeaks')+' · '+format(pending.distance)+' mm. '+tr('photoDone');
+  }
+  function wipe(){
+    serial++;drag=null;err='';points=[];pending=null;img=null;
+    canvas.width=canvas.height=1;$('pic').value='';$('known').value='';
+  }
+  for(const id of ['A','B'])$('photo'+id).onclick=()=>{
+    if(demo)return;
+    wipe();wallId=id;
+    $('modalHeading').textContent=tr('modalTitle')+' · '+id;
+    $('count').value=$('n'+id).value;
+    dlg.showModal();refresh();
+  };
+  dlg.onclose=wipe;$('cancel').onclick=()=>dlg.close();
+  $('pic').onchange=async ev=>{
+    const f=ev.target.files[0]; if(!f)return;
+    const key=++serial;
+    img=null;points=[];err='';drag=null;refresh();
+    if(!['image/jpeg','image/png'].includes(f.type)||f.size>20*1024*1024){err='fileErr';refresh();return;}
+    const url=URL.createObjectURL(f);
+    try{
+      const data=new Image();
+      await new Promise((ok,no)=>{data.onload=ok;data.onerror=no;data.src=url;});
+      if(key!==serial)return;
+      if(Math.min(data.width,data.height)<60||data.width*data.height>72000000)throw Error('size');
+      const scale=Math.min(1,2400/Math.max(data.width,data.height));
+      canvas.width=Math.round(data.width*scale);canvas.height=Math.round(data.height*scale);img=data;
+    } catch { if(key===serial)err='fileErr'; }
+    finally {URL.revokeObjectURL(url);}
+    if(key===serial)refresh();
+  };
+  function xy(ev){
+    const r=canvas.getBoundingClientRect();
+    return {x:Math.min(canvas.width,Math.max(0,(ev.clientX-r.left)*canvas.width/r.width)),
+            y:Math.min(canvas.height,Math.max(0,(ev.clientY-r.top)*canvas.height/r.height))};
+  }
+  canvas.onpointerdown=ev=>{
+    if(!img||drag||ev.button!==0)return;
+    const p=xy(ev);
+    let index=points.length;
+    if(index===4) {
+      let distances=points.map(a=>dist(a,p));
+      index=distances.indexOf(Math.min(...distances));
+      if(distances[index]>24*canvas.width/canvas.getBoundingClientRect().width)return;
+    }
+    canvas.setPointerCapture(ev.pointerId);drag={index,id:ev.pointerId};paint(p);
+  };
+  canvas.onpointermove=ev=>{if(drag?.id===ev.pointerId)paint(xy(ev));};
+  canvas.onpointerup=ev=>{if(drag?.id===ev.pointerId){points[drag.index]=xy(ev);drag=null;refresh();}};
+  canvas.onpointercancel=()=>{drag=null;refresh();};
+  $('undo').onclick=()=>{points.pop();refresh();};
+  $('resetPts').onclick=()=>{points=[];refresh();};
+  $('known').oninput=$('count').oninput=refresh;
+  $('useSpan').onclick=()=>{
+    if(!pending)return;
+    $('x'+wallId).value=numstr(pending.distance.toFixed(2));
+    $('n'+wallId).value=pending.n;
+    dlg.close();update();$('x'+wallId).focus();
+  };
+})();
+
+</script>
+</body></html>
