@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EE">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Vegetarisches und veganes Neujahrsfrühstück aus vier Cafés rund um Three Quays, Tower Hill, London.">
+<title>Frühstück für dich – Neujahr 2027, London</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A5%90%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&amp;family=Parisienne&amp;family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+
+.bf,.bf *{box-sizing:border-box}
+.bf{--bg-cream:#FAF5EE;--bg-page:#FFFDF9;--ink:#2B211D;--ink-muted:#6C5D55;--gold:#B58B52;--gold-light:#DFCBB0;--rose:#C9968B;--sage-bg:#E7F1EA;--sage-ink:#285E45;--vegan-bg:#285E45;--vegan-ink:#FFFFFF;--warn-bg:#FDF1DF;--warn-ink:#8C5319;--ok-bg:#E7F2EB;--ok-ink:#23593F;--sans:'Plus Jakarta Sans','DM Sans','Inter',sans-serif;--serif:'Playfair Display','Cormorant Garamond',Georgia,serif;--italic:'Cormorant Garamond',Georgia,serif;background:#FFFDF9;color:#2B211D;font-family:var(--sans);font-size:14px;line-height:1.45;width:100%;max-width:760px;margin:0 auto;color-scheme:light;overflow-wrap:break-word}
+.bf h1,.bf h2,.bf h3,.bf p{margin:0}
+.bf button,.bf select,.bf input{font-family:var(--sans)}
+.bf button{cursor:pointer}
+.bf :focus-visible{outline:2px solid #8C6239;outline-offset:2px}
+.bf .cover{background:radial-gradient(circle at 85% 12%,#F3E6D5 0%,#FAF5EE 45%,#F6EFE6 100%);padding:9px}
+.bf .cover-frame{border:1.5px solid var(--gold-light);border-radius:10px;padding:26px 13px 20px;position:relative;background:rgba(255,253,249,.72);display:flex;flex-direction:column;gap:24px}
+.bf .cover-frame:before{content:"";position:absolute;inset:4.5px;border:1px solid rgba(181,139,82,.42);border-radius:7px;pointer-events:none}
+.bf .cover-top{text-align:center}
+.bf .date{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-light);padding-bottom:5px;margin-bottom:18px;font-weight:600}
+.bf .script{font-family:'Parisienne','Great Vibes',cursive;font-size:36px;line-height:1.3;color:var(--rose);margin-bottom:8px}
+.bf h1.bf-title{font-family:var(--serif);font-size:clamp(30px,9vw,46px);line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin-bottom:10px}
+.bf h1 .title-sub{display:block;font-size:clamp(23px,6.5vw,32px);margin-top:8px;line-height:1.2}
+.bf .subtitle{font-family:var(--italic);font-size:20px;line-height:1.3;font-style:italic;color:var(--ink-muted);margin-bottom:22px}
+.bf .ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;width:55%}
+.bf .ornament .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.bf .ornament .diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.bf .cover-top .ornament{margin-bottom:22px}
+.bf .note{background:#FFFDF9;border:1px solid #EADCC8;border-radius:10px;padding:16px;font-family:var(--italic);font-size:19px;line-height:1.4;color:var(--ink);text-align:center;box-shadow:0 2px 10px rgba(43,33,29,.04)}
+.bf h2.overview-heading{font-family:var(--sans);font-size:11px;line-height:1.5;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:700;text-align:center;margin-bottom:14px}
+.bf .overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:600px){.bf .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+.bf .overview-card{background:#FFFDF9;border:1px solid #E9DDD0;border-left:4px solid var(--cafe-accent);border-radius:7px;padding:11px 10px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:5px;min-width:0}
+.bf .ov-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 6px}
+.bf .ov-name{font-family:var(--serif);font-size:16px;line-height:1.2;font-weight:700;color:var(--cafe-accent)}
+.bf .ov-dist{font-size:11px;color:var(--ink-muted);font-weight:600}
+.bf .ov-address{font-size:11px;color:var(--ink-muted);line-height:1.4;flex:1}
+.bf .hours{display:inline-block;align-self:flex-start;font-size:11px;line-height:1.4;font-weight:700;padding:3px 7px;border-radius:4px;text-decoration:none}
+.bf .ok{background:var(--ok-bg);color:var(--ok-ink)}
+.bf .check{background:var(--warn-bg);color:var(--warn-ink)}
+.bf .regular{font-size:11px;color:var(--ink-muted);line-height:1.35}
+.bf .cover-bottom{border-top:1px solid #E7DACA;padding-top:14px;display:flex;flex-direction:column;gap:9px;text-align:center}
+.bf .legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;font-size:12px;color:var(--ink);font-weight:500}
+.bf .legend>span,.bf .diet-inline{display:inline-flex;align-items:center;gap:5px}
+.bf .disclaimer{font-size:11px;line-height:1.5;color:var(--ink-muted)}
+.bf .badge{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;line-height:1.3;flex-shrink:0}
+.bf .badge-v{background:#E7F1EA;color:#285E45;border:1px solid #C3DEC9}
+.bf .badge-vg{background:#285E45;color:#FFF;border:1px solid #285E45}
+.bf .menu{padding:28px 16px;display:flex;flex-direction:column;gap:28px;background:#FFFDF9}
+.bf h2.menu-heading{font-family:var(--serif);font-size:28px;line-height:1.2;font-weight:600;text-align:center;margin-bottom:12px}
+.bf .filters{background:#FAF5EE;border:1px solid #E9D9C3;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.bf .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.bf .chip{min-height:42px;padding:7px 13px;border-radius:999px;border:1px solid #DFCBB0;background:#FFFDF9;color:#2B211D;font-size:13px;font-weight:600;max-width:100%}
+.bf .chip[aria-pressed=true]{background:var(--chip,#2B211D);border-color:var(--chip,#2B211D);color:#FFFDF9}
+.bf .field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink);min-width:0}
+.bf select,.bf input[type=time]{appearance:auto;font-family:var(--sans);font-size:16px;font-weight:400;color:#2B211D;background-color:#FFFDF9;border:1px solid #DFCBB0;border-radius:6px;padding:9px 10px;min-height:44px;width:100%;max-width:100%;color-scheme:light}
+.bf .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bf .switch{display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;padding:4px 0;min-height:36px;color:#285E45;font-size:13px;font-weight:700}
+.bf .track{width:38px;height:22px;border-radius:999px;background:#CBB8A0;padding:3px;display:inline-flex;align-items:center;transition:background .15s}
+.bf .track>span{width:16px;height:16px;border-radius:50%;background:#FFFDF9;box-shadow:0 1px 2px rgba(43,33,29,.2);transition:transform .15s}
+.bf .switch[aria-checked=true] .track{background:#285E45}
+.bf .switch[aria-checked=true] .track>span{transform:translateX(16px)}
+.bf .count{font-size:11px;color:var(--ink-muted);text-align:right}
+.bf .cafe{display:flex;flex-direction:column;gap:16px;scroll-margin-top:12px}
+.bf .cafe-header{background:var(--cafe-soft);border-left:5px solid var(--cafe-accent);border-radius:8px;padding:15px 14px 13px}
+.bf .cafe-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cafe-accent);margin-bottom:4px}
+.bf .cafe-title-row{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.bf h3.cafe-name{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--ink);line-height:1.15}
+.bf .branch{font-size:12px;font-weight:600;color:var(--cafe-accent)}
+.bf .tagline{font-family:var(--italic);font-size:17px;line-height:1.3;font-style:italic;color:var(--ink-muted);margin:3px 0 10px}
+.bf .cafe-meta{border-top:1px solid rgba(43,33,29,.12);padding-top:9px;display:flex;flex-direction:column;gap:6px;font-size:11.5px;line-height:1.45;color:var(--ink)}
+.bf .meta-hours{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bf .muted{color:var(--ink-muted)}
+.bf h4.cat{font-family:var(--serif);font-size:17px;line-height:1.3;font-weight:700;color:var(--cafe-accent);border-bottom:1px solid var(--gold-light);padding-bottom:5px;margin:0 0 6px;letter-spacing:.01em}
+.bf .items{display:flex;flex-direction:column;gap:4px}
+.bf .item{background:#FFFDF9;border:1px solid transparent;border-bottom:1px solid #F0E7DB;border-radius:5px}
+.bf .item.active{background:var(--cafe-soft);border-color:var(--cafe-accent)}
+.bf .item-button{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:9px 7px;border:0;background:transparent;color:var(--ink);text-align:left}
+.bf .item-content{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.bf .item-head{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}
+.bf .item-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.bf .item-desc{font-size:12px;color:var(--ink-muted);line-height:1.4}
+.bf .pick{width:22px;height:22px;flex-shrink:0;border:1.3px solid var(--gold);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:#FFF;color:var(--cafe-accent);font-size:14px;line-height:1}
+.bf .active .pick{background:var(--cafe-accent);border-color:var(--cafe-accent);color:#FFF}
+.bf .options{display:grid;grid-template-columns:1fr;gap:10px;padding:0 10px 12px}
+.bf .choice{padding:28px 14px 24px;background:radial-gradient(circle at 15% 88%,#F4E7D7 0%,#FFFDF9 55%);display:flex;flex-direction:column;gap:16px}
+.bf .choice-header{text-align:center}
+.bf .choice-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:5px}
+.bf h2.choice-title{font-family:var(--serif);font-size:34px;line-height:1.15;font-weight:600;color:var(--ink);margin-bottom:5px}
+.bf .choice-sub{font-family:var(--italic);font-size:18px;font-style:italic;color:var(--ink-muted)}
+.bf .choice-card{background:#FFFDF9;border:1px solid #E6D6C2;border-radius:10px;padding:18px 15px;display:flex;flex-direction:column;gap:20px;box-shadow:0 3px 14px rgba(43,33,29,.04)}
+.bf h3.choice-group,.bf .choice-group{font-family:var(--serif);font-size:17px;line-height:1.3;font-weight:700;color:var(--gold);margin-bottom:5px}
+.bf .time-input{border:0!important;border-bottom:1px dashed #CBB8A0!important;border-radius:0!important;padding-left:0!important;background:transparent!important}
+.bf .summary-cafe{display:flex;flex-direction:column;gap:6px;border-top:1px dashed #CBB8A0;padding-top:18px}
+.bf .summary-items{display:flex;flex-direction:column;margin-top:5px}
+.bf .summary-item{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #CBB8A0;overflow-wrap:anywhere}
+.bf .summary-check{width:16px;height:16px;margin-top:3px;border:1px solid var(--cafe-accent);border-radius:3px;background:var(--cafe-accent);color:white;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.bf .summary-text{flex:1;min-width:0}
+.bf .details{font-size:12px;color:var(--ink-muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.bf .remove{background:transparent;border:0;padding:4px 0 4px 4px;min-height:36px;color:var(--ink-muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+.bf .mix{background:#FAF3E8;border:1px solid #E9D9C3;border-radius:8px;padding:12px 14px;font-family:var(--italic);font-style:italic;font-size:17px;line-height:1.35;text-align:center}
+.bf .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.bf .action{min-height:44px;padding:10px 16px;border-radius:7px;border:1px solid #B58B52;background:#FFFDF9;color:#2B211D;font-size:13px;font-weight:700;max-width:100%;line-height:1.35}
+.bf .action.primary{background:#2B211D;border-color:#2B211D;color:#FFFDF9}
+.bf .status{font-size:12px;color:#23593F;width:100%;text-align:center}
+.bf pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:12px;background:#FFFDF9;color:#2B211D;padding:12px;border:1px solid #E6D6C2;border-radius:8px;margin:0}
+.bf .footer{text-align:center;border-top:1px solid #E9DDD0;padding:16px 12px 76px;font-size:11px;color:var(--ink-muted);background:#FFFDF9}
+.pf-float{font-family:'Plus Jakarta Sans','DM Sans','Inter',sans-serif;background:#2B211D;color:#FFFDF9;border:1px solid #B58B52;border-radius:999px;padding:11px 20px;min-height:44px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 3px 14px rgba(43,33,29,.18)}
+@media(max-width:359px){
+ .bf .overview-grid{grid-template-columns:1fr}
+ .bf .cover-frame{padding:24px 12px 18px}
+ .bf .cover{padding:8px}
+ .bf .menu{padding:24px 12px}
+}
+@media(min-width:600px){
+ .bf .cover{padding:28px}
+ .bf .cover-frame{padding:40px 32px 28px;gap:30px}
+ .bf .menu{padding:36px 32px}
+ .bf .choice{padding:36px 32px}
+ .bf .choice-card{padding:26px}
+ .bf .options{grid-template-columns:1fr 1fr}
+ .bf .ov-top{display:flex}
+ .bf .ov-name{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.bf *{transition:none!important}
+}
+html{background:#FAF5EE;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FAF5EE;color:#2B211D}
+[hidden]{display:none!important}
+.bf .personal-note{margin:20px 0 4px;font-family:'Parisienne','Great Vibes',cursive;font-size:27px;line-height:1.4;color:#2B211D;padding:18px 16px}
+.bf .hours a{color:inherit;font:inherit;text-decoration:underline}
+.bf .reset{background:transparent;border:0;padding:8px 4px;min-height:44px;color:#6C5D55;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.floating-wrap{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:20;padding:0 12px}
+.floating-wrap button{pointer-events:auto}
+.bf .copy-fallback{width:100%;min-height:180px;resize:vertical;font-family:var(--sans);font-size:14px;background:#FFFDF9;color:#2B211D;padding:12px;border:1px solid #E6D6C2;border-radius:8px}
+@media print{.floating-wrap{display:none}
+}
+
+</style>
+</head>
+<body>
+<main class="bf" lang="de">
+  <header class="cover">
+    <div class="cover-frame">
+      <div class="cover-top">
+        <div class="date">Freitag, 1. Januar 2027 (Neujahr)</div>
+        <div class="script">Frohes neues Jahr!</div>
+        <h1 class="bf-title" aria-label="Frühstück für dich – Neujahr 2027, London">Frühstück für dich <span class="title-sub">– Neujahr 2027, London</span></h1>
+        <div class="note personal-note">Hallo mein Schatz. Das perfekte vegetarische Frühstück kannst du dir hier ganz bequem selber zusammenstellen. Viel Spaß ❤️.</div>
+        <p class="subtitle" style="margin-top:12px">Three Quays, Tower Hill<br>Alle Zeiten in Londoner Ortszeit</p>
+        <div class="ornament" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+        <div class="note">Such dir in aller Ruhe ein schönes vegetarisches Frühstück für den ersten Morgen des Jahres aus. Tipp einfach an, worauf du Lust hast. Du kannst gern Wünsche aus mehreren Cafés kombinieren.</div>
+      </div>
+      <section id="cafes">
+        <h2 class="overview-heading">Vier Cafés direkt um Three Quays</h2>
+        <div class="overview-grid" id="overview"></div>
+      </section>
+      <div class="cover-bottom">
+        <div class="legend"><span><span class="badge badge-v" aria-label="V vegetarisch" title="Vegetarisch">V</span> Vegetarisch</span><span><span class="badge badge-vg" aria-label="VG vegan" title="Vegan">VG</span> Vegan</span><span>✦ 100 % ohne Fleisch &amp; Fisch</span></div>
+        <div class="disclaimer">Stand der offiziellen UK-Speisekarten: 31. Dezember 2026. Das Sortiment variiert je nach Filiale, und am Neujahrsmorgen können einzelne Artikel ausverkauft sein. Offizielle Einzelpreise vor Ort variieren in London je Filiale und werden von den Ketten online nicht einheitlich ausgewiesen.</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="karte" class="menu">
+    <div>
+      <h2 class="menu-heading">Die Frühstückskarte</h2>
+      <div style="margin-bottom:20px"><div class="ornament" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div></div>
+      <div class="filters">
+        <div role="group" aria-label="Café auswählen" class="chips" id="cafe-filters"></div>
+        <label class="field" for="category-filter">Kategorie<select id="category-filter"></select></label>
+        <div class="toggle-row">
+          <button type="button" role="switch" id="vegan-toggle" aria-checked="false" class="switch"><span class="track" aria-hidden="true"><span></span></span>Nur vegan</button>
+          <span class="count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="disclaimer" id="vegan-note" hidden>Angezeigt werden alle als VG gekennzeichneten Wünsche.</div>
+      </div>
+    </div>
+    <div id="menu-list" style="display:contents"></div>
+  </section>
+
+  <section id="deine-wahl" class="choice">
+    <div class="choice-header">
+      <div class="choice-kicker">Bestellzettel für dein Frühstück</div>
+      <h2 class="choice-title">Deine Wahl</h2>
+      <div class="choice-sub">Frühstück am Neujahrsmorgen · Three Quays, London</div>
+      <div style="margin-top:14px"><div class="ornament" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div></div>
+    </div>
+    <div data-summary="true" class="choice-card">
+      <label style="display:flex;flex-direction:column;gap:6px" for="desired-time">
+        <span class="choice-group">1. Wunsch-Uhrzeit</span>
+        <span class="disclaimer">Wann möchtest du frühstücken? (Londoner Ortszeit)</span>
+        <input type="time" id="desired-time" class="time-input">
+      </label>
+      <div id="summary-groups" style="display:contents"></div>
+    </div>
+    <div id="order-actions" style="display:contents" aria-live="polite"></div>
+  </section>
+
+  <footer class="footer">Frühstück für dich – Neujahr 2027, London<br>Erstellt von Grok Bot am 31. Dezember 2026.</footer>
+  <div class="floating-wrap" id="floating-wrap" hidden><button type="button" class="pf-float" id="floating-button"></button></div>
+  <noscript><p style="padding:20px;text-align:center">Bitte aktiviere JavaScript, um dein Frühstück zusammenzustellen.</p></noscript>
+</main>
+<script type="application/json" id="menu-data">{"meta":{"disclaimer":"Stand der offiziellen UK-Speisekarten: 31. Dezember 2026. Das Sortiment variiert je nach Filiale, und am Neujahrsmorgen können einzelne Artikel ausverkauft sein. Offizielle Einzelpreise vor Ort variieren in London je Filiale und werden von den Ketten online nicht einheitlich ausgewiesen."},"cafes":[{"id":"paul","name":"PAUL Le Café","branch":"Three Quays","tagline":"Französische Handwerksbäckerei & Patisserie – direkt im Haus","address":"Unit 2, Cheval Three Quays, 40 Lower Thames Street, London EC3R 6AG","distance":"Direkt im Gebäude (~1 Min.)","hours_nyd":"08:00 – 19:00","hours_nyd_confirmed":true,"source_url":"https://www.paul-uk.com/find-a-paul/french-bakery-cafe-london/three-quays","accent":"#8C6239","accent_soft":"#F6EFE6","plant_milks":["Hafermilch (Oat)","Sojamilch (Soya)","Kokosmilch (Coconut)"],"categories":[{"name":"Viennoiserie & Süßes Gebäck","items":[{"name":"Croissant","desc":"Klassisches französisches Buttercroissant, knusprig-blättrig","diet":"V"},{"name":"Pain au Chocolat","desc":"Blätterteiggebäck mit zwei Stangen Zartbitterschokolade","diet":"V"},{"name":"Croissant Amandes / Pistache","desc":"Gefüllt mit Mandel-Frangipane oder Pistazien-Creme (Spuren von Alkohol)","diet":"V"},{"name":"Pain Chocolat Amandes","desc":"Schokocroissant gefüllt mit Mandelcreme und Mandelblättchen","diet":"V"},{"name":"Escargot Raisin","desc":"Plunderschnecke mit Vanillecreme und saftigen Rosinen","diet":"V"},{"name":"Chausson aux Pommes / Apple Crumble Brioche","desc":"Französische Apfeltasche oder fluffige Apfel-Streusel-Brioche","diet":"V"},{"name":"Gourmandise / Palmier","desc":"Blätterteig mit Vanillecreme & Schoko oder karamellisiertes Blätterteig-Herz","diet":"V"},{"name":"Chouquettes / Tarte au Sucre","desc":"Luftige Hagelzucker-Windbeutel oder süße französische Zucker-Brioche","diet":"V"}]},{"name":"Warmes Frühstück, Eier & Herzhaftes","items":[{"name":"Croissant Egg & Cheese / Fromage","desc":"Warmes Buttercroissant mit Ei & Käse oder rein mit geschmolzenem Käse","diet":"V"},{"name":"Brioche Tomato & Cheese","desc":"Weiche Brioche warm serviert mit Tomate und Käse","diet":"V"},{"name":"Tartine Avocado","desc":"Geröstetes Landbrot mit cremiger Avocado","diet":"VG"},{"name":"Tartine Poached / Scrambled Eggs & Avo","desc":"Landbrot mit pochierten Eiern oder Rührei, Avocado und Tomaten","diet":"V"},{"name":"Croque Halloumi & Red Pepper","desc":"Französischer Toastie mit Halloumi, roter Paprika und Walnüssen","diet":"V"},{"name":"Goat's Cheese Quiche","desc":"Herzhafte französische Quiche mit Ziegenkäse","diet":"V"},{"name":"Truffled Mushroom & Cheese Crêpe","desc":"Herzhafte Crêpe mit Trüffel-Champignons und Käse","diet":"V"},{"name":"Berries & Cream / Pistachio Choc Crêpe","desc":"Süße Crêpe mit Beeren & Sahne oder Pistazie & Schokosauce","diet":"V"},{"name":"Sandwich Tomate Mozza Pesto / Brie","desc":"Frisches französisches Baguette mit Tomate-Mozzarella-Pesto oder Brie","diet":"V"}]},{"name":"Overnight Oats, Joghurt & Obst","items":[{"name":"Overnight Oats (Fresh Berries / Strawberry)","desc":"Cremige Overnight Oats mit frischen Beeren oder Erdbeeren & Konfitüre","diet":"V"},{"name":"Overnight Oats with Honey & Almond","desc":"Overnight Oats verfeinert mit Honig und Mandeln","diet":"V"},{"name":"Yoghurt, Granola & Strawberry Jam","desc":"Joghurt-Becher mit knusprigem Granola und Erdbeerkonfitüre","diet":"V"},{"name":"Mixed Fruit Pot","desc":"Frisch geschnittener Obstbecher der Saison","diet":"VG"}]},{"name":"Heiße Getränke, Säfte & Smoothies","items":[{"name":"Americano / Espresso","desc":"100 % Arabica, kräftig oder entkoffeiniert","diet":"VG"},{"name":"Cappuccino / Flat White / Latte / Mocha","desc":"Barista-Kaffeespezialitäten (auch entkoffeiniert & mit Pflanzenmilch)","diet":"V"},{"name":"Chai Tea Latte / Matcha Latte / Hot Choc","desc":"Würziger Chai, japanischer Matcha oder cremige heiße Schokolade","diet":"V"},{"name":"Tea (Breakfast, Earl Grey, Green, Mint)","desc":"Auswahl klassischer Schwarz-, Grün- und Kräutertees","diet":"VG"},{"name":"Freshly Squeezed Orange Juice","desc":"Frisch gepresster Orangensaft","diet":"VG"},{"name":"Mango & Passion Fruit / Mixed Berry Smoothie","desc":"Fruchtige Smoothies gekühlt zum Mitnehmen","diet":"VG"}]}]},{"id":"pret","name":"Pret A Manger","branch":"Tower Hill (1 Three Quays Walk)","tagline":"Frisch zubereitete Naturküche & Bio-Kaffee – direkt nebenan","address":"1 Three Quays Walk, London EC3R 6AH","distance":"Direkt nebenan (~1 Min.)","hours_nyd":"08:00 – 18:30","hours_nyd_confirmed":true,"source_url":"https://www.pret.co.uk/en-GB/shop-finder/l/london/1-three-quays-walk/10461","accent":"#7E1D34","accent_soft":"#F8ECEF","plant_milks":["Hafermilch (Oat)","Sojamilch (Soya)","Mandelmilch (Almond)","Reis-Kokos (Rice-Coconut) – ohne Aufpreis"],"categories":[{"name":"Frühstücks-Gebäck (Breakfast Pastries)","items":[{"name":"All Butter Croissant","desc":"Goldbraun gebackenes Buttercroissant","diet":"V"},{"name":"Almond Croissant","desc":"Croissant mit süßer Mandelfüllung und Mandelblättchen","diet":"V"},{"name":"Chocolate Croissant","desc":"Fluffiges Pain au Chocolat mit dunkler Schokolade","diet":"V"},{"name":"Chocolate Pistachio Croissant Roll","desc":"Gerolltes Croissant-Gebäck mit Schokolade und Pistazie","diet":"V"},{"name":"Cinnamon Danish","desc":"Dänische Zimtschnecke mit feiner Glasur","diet":"V"},{"name":"Pain aux Raisins","desc":"Plunder-Schnecke mit Vanillecreme und saftigen Rosinen","diet":"V"},{"name":"Very Berry Croissant","desc":"Rein pflanzliches Croissant mit fruchtiger Beerenfüllung","diet":"VG"},{"name":"Mozzarella & Tomato Croissant","desc":"Herzhaftes Croissant mit Mozzarella und Tomate","diet":"V"}]},{"name":"Warme Baguettes, Ciabatta & Eier","items":[{"name":"Pret's Veggie Breakfast Ciabatta","desc":"Knusprige Ciabatta mit Champignon-Tomaten-Omelett, Feta & Schnittlauch","diet":"V"},{"name":"Free-Range Egg & Avo Breakfast Baguette","desc":"Warmes Baguette mit Freiland-Ei und frischer Avocado","diet":"V"},{"name":"Roasted Tomato & Egg Mayo Breakfast Baguette","desc":"Frühstücksbaguette mit Ofentomaten und Eier-Mayonnaise","diet":"V"},{"name":"Roasted Mushroom, Pret's Baked Beans & Egg Pot","desc":"Warmer Protein-Pot mit gerösteten Champignons, Baked Beans & Ei","diet":"V"}]},{"name":"Porridge, Bircher & Joghurt-Bowls","items":[{"name":"Pret's Proper Porridge","desc":"Cremiges Porridge aus britischen Jumbo-Haferflocken (auch als Side Porridge)","diet":"V"},{"name":"Banana Cinnamon Porridge","desc":"Warmes Porridge getoppt mit Banane, Zimt und braunem Zucker","diet":"V"},{"name":"Coconut & Quinoa Porridge","desc":"Veganes Porridge mit Kokosmilch und Quinoa","diet":"VG"},{"name":"Bircher Muesli","desc":"Klassisches Bircher Müsli mit Apfel, Joghurt und Granatapfel/Beeren","diet":"V"},{"name":"Five Berry Bowl / Blueberry Balance Bowl","desc":"Joghurt-Bowls mit Beerenkompott und Knusper-Topping","diet":"V"},{"name":"The Big Apple Bowl","desc":"Frische Joghurt-Bowl mit Apfelkompott und Zimt-Granola","diet":"V"},{"name":"Acai & Almond Butter Bowl","desc":"Pflanzliche Açaí-Bowl mit cremigem Mandelmus","diet":"VG"},{"name":"Mango & Banana Sunshine Bowl","desc":"Tropische vegane Bowl mit Mango und Banane","diet":"VG"}]},{"name":"Bio-Kaffee, Tee, Säfte & Smoothies","items":[{"name":"Americano / Filter Coffee / Espresso","desc":"100 % Bio-Kaffee, schwarz","diet":"VG"},{"name":"Cappuccino / Flat White / Latte / Mocha","desc":"Bio-Barista-Kaffee (mit jeder Pflanzenmilch vegan möglich)","diet":"V"},{"name":"Matcha Latte","desc":"Bio-Matcha standardmäßig vegan zubereitet","diet":"VG"},{"name":"Chai Latte / Hot Chocolate","desc":"Würziger Chai Latte oder cremige heiße Schokolade","diet":"V"},{"name":"Breakfast / Earl Grey / Peppermint / Tropical Green Tea","desc":"Bio-Tees (Pfefferminz & Tropical Green vegan)","diet":"V"},{"name":"Orange Juice / Apple Juice","desc":"Gekühlter Orangen- oder Apfelsaft (Apfelsaft VG)","diet":"V"},{"name":"Berries & Banana / Mango & Peach Smoothie","desc":"Fruchtige Smoothies (auch Mango Smoothie V)","diet":"VG"},{"name":"Easy Greens / Vitamin Volcano / Ginger Shot","desc":"Kaltgepresste Säfte & belebende Ingwer-Shots","diet":"VG"}]}]},{"id":"starbucks","name":"Starbucks","branch":"East Building, 3 Tower Place","tagline":"Kaffeespezialitäten, warme Breakfast-Muffins & Overnight Oats","address":"East Building, 3 Tower Place, London EC3R 5BT","distance":"ca. 2 Min. zu Fuß","hours_nyd":"Regulär Fr 06:30 – 21:00","hours_nyd_confirmed":false,"source_url":"https://www.starbucks.co.uk/store-locator/1171","accent":"#1E5B45","accent_soft":"#EAF3EF","plant_milks":["Hafermilch (Oat)","Sojamilch (Soya)","Mandelmilch (Almond)","Kokosmilch (Coconut) – Signature, Blonde® oder Decaf"],"categories":[{"name":"Croissants & Gebäck (Bakery)","items":[{"name":"All-Butter Croissant","desc":"Frisch gebackenes Buttercroissant","diet":"V"},{"name":"Almond Croissant","desc":"Buttercroissant mit Mandelpaste und gehobelten Mandeln","diet":"V"},{"name":"Pain au Chocolat","desc":"Klassisches französisches Schokocroissant","diet":"V"},{"name":"Chocolate Twist","desc":"Gedrehtes Blätterteiggebäck mit Schokotropfen & Creme","diet":"V"},{"name":"Cinnamon Bun","desc":"Weiche Zimtschnecke mit Zuckerguss","diet":"V"},{"name":"Danish-Style Apple Cinnamon Swirl","desc":"Frisch gebackene Apfel-Zimt-Plunderschnecke","diet":"V"},{"name":"Blackberry & Vanilla Cream Danish","desc":"Blätterteiggebäck mit Brombeere und Vanillecreme","diet":"V"},{"name":"Luxury Fruit Toast","desc":"Warm geröstetes Früchtebrot mit Rosinen (auf Wunsch mit Butter)","diet":"V"},{"name":"Blueberry / Chocolate Muffin","desc":"Saftige Muffins mit Blaubeeren oder Schokolade","diet":"V"},{"name":"Banana Nut / Lemon Loaf Cake","desc":"Saftige Rührkuchen-Scheiben (Banane-Nuss oder Zitrone)","diet":"V"}]},{"name":"Warmes Frühstück, Eier & Toasties","items":[{"name":"Hot Honey Halloumi & Avocado Muffin","desc":"Warmer Breakfast-Muffin mit Halloumi, Avocado, Spinat & Hot-Honey-Tomaten-Relish","diet":"V"},{"name":"Beyond Meat® Breakfast Sandwich","desc":"Rein pflanzliches Breakfast-Sandwich mit Beyond-Patty, Kurkuma-Tofu-Rührei & veganem Käse","diet":"VG"},{"name":"Egg White Bites with Three Cheese & Red Pepper","desc":"Fluffige Sous-vide-Eiweiß-Bites mit drei Käsesorten und roter Paprika","diet":"V"},{"name":"Egg & Spinach Protein Pot","desc":"Gekochtes Freiland-Ei mit frischem Babyspinat","diet":"V"},{"name":"Signature Grilled Cheese Toastie","desc":"Knuspriger Toastie mit geschmolzenem Käse-Blend","diet":"V"},{"name":"Tomato, Mozzarella & Pesto Panini","desc":"Warmes Panini mit Mozzarella, Tomaten und Basilikum-Pesto","diet":"V"},{"name":"Cheese & Marmite® Mini Ciabatta","desc":"Kleine Ciabatta mit gereiftem Cheddar und britischem Marmite","diet":"V"},{"name":"Free-Range Egg Mayonnaise Sandwich","desc":"Klassisches britisches Ei-Mayo-Sandwich","diet":"V"}]},{"name":"Porridge, Overnight Oats & Obst","items":[{"name":"Classic Porridge (Gluten Free)","desc":"Cremiges glutenfreies Haferporridge – optional mit Fruit & Seed Topper (VG)","diet":"V"},{"name":"Mango & Passionfruit Overnight Oats","desc":"Haferflocken in Kokosjoghurt mit Apfel, Mango-Maracuja-Kompott & Kokoschips","diet":"VG"},{"name":"Greek Style Yogurt with Berries & Granola","desc":"Joghurt nach griechischer Art mit Beeren und Knusper-Granola","diet":"V"},{"name":"Mango, Strawberry & Blueberry Fruit Pot","desc":"Frischer Obstbecher mit Mango, Erdbeeren und Blaubeeren","diet":"V"}]},{"name":"Heiße Getränke, Säfte & Shots","items":[{"name":"Caffè Americano / Espresso","desc":"Signature, sanfter Blonde® Roast oder entkoffeiniert","diet":"VG"},{"name":"Cappuccino / Flat White / Caffè Latte / Mocha","desc":"Handcrafted Espresso-Drinks (mit Pflanzenmilch auch vegan)","diet":"V"},{"name":"Matcha Latte / Chai Tea Latte","desc":"Grüner Matcha oder gewürzter Chai mit Milch nach Wahl","diet":"V"},{"name":"Hot Chocolate / Brewed Teas","desc":"Klassische heiße Schokolade oder aufgebrühte Tees (Tees VG)","diet":"V"},{"name":"Smooth Orange / Cloudy Apple / Apple & Mango Juice","desc":"Gekühlte Fruchtsäfte aus der Flasche","diet":"VG"},{"name":"Mango & Passionfruit Smoothie","desc":"Fruchtiger Smoothie zum Mitnehmen","diet":"VG"},{"name":"Ginger / Turmeric / Acerola Vitamin D Shot","desc":"Kleine Vitamin- und Ingwer-Shots für den Neujahrsmorgen","diet":"VG"}]}]},{"id":"costa","name":"Costa Coffee","branch":"Tower Hill Terrace (Tower Vaults)","tagline":"Britischer Kaffee-Klassiker nahe Tower Hill Station","address":"The Café, Tower Vaults, 1 Tower Hill Terrace, London EC3N 4EE","distance":"ca. 3 Min. zu Fuß","hours_nyd":"Regulär Fr ca. 07:00 – 19:00","hours_nyd_confirmed":false,"source_url":"https://www.costa.co.uk/menu","accent":"#6F1D36","accent_soft":"#F6EAEF","plant_milks":["Alpro Hafer (Oat)","Alpro Soja (Soya)","Alpro Kokos (Coconut)"],"categories":[{"name":"Gebäck, Toast & Süßes (Pastries & Bakery)","items":[{"name":"Croissant","desc":"Klassisches knuspriges Buttercroissant","diet":"V"},{"name":"Pain au Chocolat","desc":"Blätterteiggebäck mit Schokoladenfüllung","diet":"V"},{"name":"Almond Croissant","desc":"Croissant mit Mandelfüllung und Mandelblättchen","diet":"V"},{"name":"Pain aux Raisins","desc":"Süße Rosinenschnecke mit Vanillecreme","diet":"V"},{"name":"Chocolate Twist / Cinnamon Bun","desc":"Schoko-Blätterteigstange oder weiche Zimtschnecke","diet":"V"},{"name":"Cheddar Cheese Twist","desc":"Herzhafte Blätterteigstange mit gereiftem Cheddar","diet":"V"},{"name":"All Butter Sultana Scone / Fruited Teacake","desc":"Typisch britisch: Scone mit Sultaninen oder getoasteter Teacake","diet":"V"},{"name":"White Toast / Seeded Brown Toast","desc":"Warm gerösteter Weiß- oder Körnertoast","diet":"V"},{"name":"Blueberry / Lemon Muffin","desc":"Saftige Frühstücksmuffins (Blaubeere oder Zitrone)","diet":"V"},{"name":"Carrot & Walnut / Lemon Drizzle Loaf Cake","desc":"Klassische britische Rührkuchen zum Kaffee","diet":"V"}]},{"name":"Warmes Frühstück & Toasties","items":[{"name":"Egg & Mushroom Bap","desc":"Weiches Frühstücksbrötchen mit Ei und gebratenen Champignons","diet":"V"},{"name":"Tomato & Mature Cheddar Croissant","desc":"Warmes Buttercroissant mit Tomate und gereiftem Cheddar","diet":"V"},{"name":"Four Cheese Toastie","desc":"Knuspriger Vier-Käse-Toastie","diet":"V"},{"name":"Mature Cheddar & Roasted Tomato Toastie","desc":"Warmer Toastie mit gereiftem Cheddar und Ofentomaten","diet":"V"},{"name":"Heinz Beanz & Cheese Toastie","desc":"Typisch britisch: Toastie mit Heinz Baked Beans und Käse","diet":"V"},{"name":"Mozzarella, Roasted Tomato & Pesto Panini","desc":"Warmes Panini mit Mozzarella, Tomate und Pesto (auch als GF Toastie)","diet":"V"},{"name":"Vegan Ham & Cheeze Toastie","desc":"Rein pflanzlicher Toastie mit veganer Schinken- & Käse-Alternative","diet":"VG"},{"name":"Free Range Egg Mayo Sandwich","desc":"Sandwich mit Freiland-Ei-Mayonnaise","diet":"V"}]},{"name":"Porridge, Joghurt & Obst","items":[{"name":"Wholegrain Jumbo Oats Porridge","desc":"Warmes Vollkorn-Haferporridge (oder Instant Wholegrain Porridge)","diet":"V"},{"name":"Greek Style Yogurt with Berry Compote & Granola","desc":"Joghurt nach griechischer Art mit Beerenkompott und Granola","diet":"V"},{"name":"Apple Slices / Watermelon","desc":"Frische Apfelscheiben oder Wassermelone zum Mitnehmen","diet":"VG"}]},{"name":"Heiße Getränke & Erfrischungen","items":[{"name":"Americano / Espresso","desc":"Costas Signature Mocha Italia Blend, schwarz","diet":"VG"},{"name":"Flat White / Cortado / Cappuccino / Latte","desc":"Klassische Kaffeegetränke (auch Signature, Caramel Macchiato, Spanish Latte)","diet":"V"},{"name":"Mocha / Chai Latte / Matcha Latte","desc":"Schoko-Kaffee, gewürzter Chai oder Matcha mit Milch nach Wahl","diet":"V"},{"name":"Hot Chocolate / White Hot Chocolate","desc":"Klassische oder weiße heiße Schokolade","diet":"V"},{"name":"English Breakfast / Earl Grey / Green / Mint / Chamomile Tea","desc":"Große Auswahl an klassischen Tees und Kräuteraufgüssen","diet":"VG"},{"name":"Mango & Passion Fruit Cooler / Red Summer Berries / Citrus Zing","desc":"Fruchtige Kaltgetränke & Vitamin-C-Erfrischung","diet":"V"}]}]}]}</script>
+<script type="application/json" id="menu-config">{"labels":{"paul":{"name":"PAUL Le Café Three Quays","short":"PAUL"},"pret":{"name":"Pret A Manger 1 Three Quays Walk","short":"Pret"},"starbucks":{"name":"Starbucks 3 Tower Place","short":"Starbucks"},"costa":{"name":"Costa Tower Vaults","short":"Costa"}},"hotCounts":{"paul":4,"pret":5,"starbucks":4,"costa":5},"variants":{"Croissant Amandes / Pistache":["Croissant Amandes","Croissant Pistache"],"Chausson aux Pommes / Apple Crumble Brioche":["Chausson aux Pommes","Apple Crumble Brioche"],"Gourmandise / Palmier":["Gourmandise","Palmier"],"Chouquettes / Tarte au Sucre":["Chouquettes","Tarte au Sucre"],"Croissant Egg & Cheese / Fromage":["Croissant Egg & Cheese","Croissant Fromage"],"Tartine Poached / Scrambled Eggs & Avo":["Tartine Poached Eggs & Avo","Tartine Scrambled Eggs & Avo"],"Berries & Cream / Pistachio Choc Crêpe":["Berries & Cream","Pistachio Choc Crêpe"],"Sandwich Tomate Mozza Pesto / Brie":["Sandwich Tomate Mozza Pesto","Sandwich Brie"],"Overnight Oats (Fresh Berries / Strawberry)":["Fresh Berries","Strawberry"],"Americano / Espresso":["Americano","Espresso"],"Cappuccino / Flat White / Latte / Mocha":["Cappuccino","Flat White","Latte","Mocha"],"Chai Tea Latte / Matcha Latte / Hot Choc":["Chai Tea Latte","Matcha Latte","Hot Choc"],"Tea (Breakfast, Earl Grey, Green, Mint)":["Breakfast","Earl Grey","Green","Mint"],"Mango & Passion Fruit / Mixed Berry Smoothie":["Mango & Passion Fruit","Mixed Berry Smoothie"],"Five Berry Bowl / Blueberry Balance Bowl":["Five Berry Bowl","Blueberry Balance Bowl"],"Americano / Filter Coffee / Espresso":["Americano","Filter Coffee","Espresso"],"Chai Latte / Hot Chocolate":["Chai Latte","Hot Chocolate"],"Breakfast / Earl Grey / Peppermint / Tropical Green Tea":["Breakfast Tea","Earl Grey Tea","Peppermint Tea","Tropical Green Tea"],"Orange Juice / Apple Juice":["Orange Juice","Apple Juice"],"Berries & Banana / Mango & Peach Smoothie":["Berries & Banana","Mango & Peach Smoothie"],"Easy Greens / Vitamin Volcano / Ginger Shot":["Easy Greens","Vitamin Volcano","Ginger Shot"],"Blueberry / Chocolate Muffin":["Blueberry Muffin","Chocolate Muffin"],"Banana Nut / Lemon Loaf Cake":["Banana Nut Loaf Cake","Lemon Loaf Cake"],"Caffè Americano / Espresso":["Caffè Americano","Espresso"],"Cappuccino / Flat White / Caffè Latte / Mocha":["Cappuccino","Flat White","Caffè Latte","Mocha"],"Matcha Latte / Chai Tea Latte":["Matcha Latte","Chai Tea Latte"],"Hot Chocolate / Brewed Teas":["Hot Chocolate","Brewed Teas"],"Smooth Orange / Cloudy Apple / Apple & Mango Juice":["Smooth Orange","Cloudy Apple","Apple & Mango Juice"],"Ginger / Turmeric / Acerola Vitamin D Shot":["Ginger","Turmeric","Acerola Vitamin D Shot"],"Chocolate Twist / Cinnamon Bun":["Chocolate Twist","Cinnamon Bun"],"All Butter Sultana Scone / Fruited Teacake":["All Butter Sultana Scone","Fruited Teacake"],"White Toast / Seeded Brown Toast":["White Toast","Seeded Brown Toast"],"Blueberry / Lemon Muffin":["Blueberry Muffin","Lemon Muffin"],"Carrot & Walnut / Lemon Drizzle Loaf Cake":["Carrot & Walnut Loaf Cake","Lemon Drizzle Loaf Cake"],"Apple Slices / Watermelon":["Apple Slices","Watermelon"],"Flat White / Cortado / Cappuccino / Latte":["Flat White","Cortado","Cappuccino","Latte"],"Mocha / Chai Latte / Matcha Latte":["Mocha","Chai Latte","Matcha Latte"],"Hot Chocolate / White Hot Chocolate":["Hot Chocolate","White Hot Chocolate"],"English Breakfast / Earl Grey / Green / Mint / Chamomile Tea":["English Breakfast Tea","Earl Grey Tea","Green Tea","Mint Tea","Chamomile Tea"],"Mango & Passion Fruit Cooler / Red Summer Berries / Citrus Zing":["Mango & Passion Fruit Cooler","Red Summer Berries","Citrus Zing"]}}</script>
+<script>
+
+(function () {
+  "use strict";
+  const MENU = JSON.parse(document.getElementById("menu-data").textContent);
+  const CONFIG = JSON.parse(document.getElementById("menu-config").textContent);
+  const STORAGE_KEY = "fruehstueck-neujahr-2027-london-auswahl-v1";
+  const STANDARD_MILK = "Wie zubereitet";
+  const CATEGORIES = ["Gebäck", "Warmes & Eier", "Porridge/Joghurt/Obst", "Heißgetränke", "Säfte/Smoothies"];
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  const CAFES = MENU.cafes.map(c => ({
+    id: c.id,
+    name: CONFIG.labels[c.id].name,
+    displayName: c.name,
+    short: CONFIG.labels[c.id].short,
+    branch: c.branch,
+    tagline: c.tagline,
+    address: c.address,
+    distance: c.distance,
+    confirmed: c.hours_nyd_confirmed,
+    hours: c.hours_nyd_confirmed ? "Neujahr " + c.hours_nyd.replace(" – ", "–") : "Feiertag – Öffnungszeiten bitte prüfen",
+    regular: c.hours_nyd_confirmed ? "" : c.hours_nyd.replace(" – ", "–"),
+    url: c.source_url,
+    milks: c.plant_milks,
+    accent: c.accent,
+    soft: c.accent_soft
+  }));
+
+  const ITEMS = MENU.cafes.flatMap(c => {
+    const hotCount = CONFIG.hotCounts[c.id];
+    let index = 0;
+    return c.categories.flatMap((cat, ci) => cat.items.map((it, ii) => ({
+      id: c.id + "-" + index++,
+      cafe: c.id,
+      name: it.name,
+      desc: it.desc,
+      diet: it.diet,
+      category: ci < 3 ? ci : (ii < hotCount ? 3 : 4),
+      variants: CONFIG.variants[it.name] || []
+    })));
+  });
+  const itemById = new Map(ITEMS.map(it => [it.id, it]));
+  const cafeById = new Map(CAFES.map(c => [c.id, c]));
+  const milkOptions = c => [STANDARD_MILK, "Ohne Milch", ...c.milks, "Kuhmilch"];
+
+  function loadSelection() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { choices: {}, time: "" };
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return { choices: {}, time: "" };
+      const restored = {};
+      if (data.choices && typeof data.choices === "object" && !Array.isArray(data.choices)) {
+        for (const it of ITEMS) {
+          const saved = data.choices[it.id];
+          if (!saved || typeof saved !== "object" || Array.isArray(saved)) continue;
+          restored[it.id] = {
+            milk: typeof saved.milk === "string" && milkOptions(cafeById.get(it.cafe)).includes(saved.milk) ? saved.milk : STANDARD_MILK,
+            variant: typeof saved.variant === "string" && it.variants.includes(saved.variant) ? saved.variant : ""
+          };
+        }
+      }
+      return {
+        choices: restored,
+        time: typeof data.time === "string" && /^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/.test(data.time) ? data.time : ""
+      };
+    } catch {
+      return { choices: {}, time: "" };
+    }
+  }
+
+  const initial = loadSelection();
+  const state = { cafe: "all", category: "all", vegan: false, choices: initial.choices, time: initial.time, copy: "idle" };
+
+  function saveSelection() {
+    state.copy = "idle";
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, choices: state.choices, time: state.time }));
+    } catch {
+      // The menu remains usable when storage is unavailable.
+    }
+  }
+
+  const isSelected = it => Object.prototype.hasOwnProperty.call(state.choices, it.id);
+  const selectedItems = () => ITEMS.filter(isSelected);
+  const matches = (it, cf = state.cafe, cat = state.category, vg = state.vegan) =>
+    (cf === "all" || it.cafe === cf) && (cat === "all" || String(it.category) === cat) && (!vg || it.diet === "VG");
+  const vars = c => '--cafe-accent:' + esc(c.accent) + ';--cafe-soft:' + esc(c.soft);
+  const hoursText = c => c.confirmed ? c.hours : c.hours + " (" + c.regular + ")";
+  const dietText = it => it.diet === "VG" ? "VG · vegan" : "V · vegetarisch";
+  const badge = d => '<span class="badge ' + (d === "VG" ? "badge-vg" : "badge-v") + '" aria-label="' + (d === "VG" ? "VG vegan" : "V vegetarisch") + '" title="' + (d === "VG" ? "Vegan" : "Vegetarisch") + '">' + esc(d) + '</span>';
+  const smooth = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  function detailText(it) {
+    const ch = state.choices[it.id];
+    if (!ch) return "";
+    const parts = [];
+    if (ch.variant) parts.push("Sorte: " + ch.variant);
+    if (it.category === 3) parts.push("Milch: " + ch.milk);
+    return parts.join(" · ");
+  }
+
+  function timeNote(c) {
+    if (!state.time || !c.confirmed) return "";
+    const range = c.hours.replace("Neujahr ", "").split("–");
+    return state.time < range[0] || state.time >= range[1]
+      ? "Diese Wunschzeit liegt außerhalb der Öffnungszeiten dieses Cafés." : "";
+  }
+
+  function renderOverview() {
+    $("overview").innerHTML = CAFES.map(c =>
+      '<div class="overview-card" style="' + vars(c) + '">' +
+        '<div class="ov-top"><span class="ov-name">' + esc(c.displayName) + '</span><span class="ov-dist">' + esc(c.distance) + '</span></div>' +
+        '<div class="ov-address">' + esc(c.address) + '</div>' +
+        '<div class="hours ' + (c.confirmed ? "ok" : "check") + '">' +
+          (c.confirmed ? esc(c.hours) : '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.hours) + ' ↗</a>') +
+        '</div>' +
+        (!c.confirmed ? '<div class="regular">' + esc(c.regular) + '</div>' : "") +
+      '</div>'
+    ).join("");
+  }
+
+  function optionsHTML(it) {
+    const ch = state.choices[it.id];
+    if (!ch || (it.category !== 3 && !it.variants.length)) return "";
+    const c = cafeById.get(it.cafe);
+    let html = '<div class="options">';
+    if (it.variants.length) {
+      html += '<label class="field">Sorte für ' + esc(it.name) +
+        '<select data-option="variant" data-id="' + it.id + '"><option value="">Sorte bitte auswählen</option>' +
+        it.variants.map(v => '<option value="' + esc(v) + '"' + (ch.variant === v ? " selected" : "") + '>' + esc(v) + '</option>').join("") +
+        '</select></label>';
+    }
+    if (it.category === 3) {
+      html += '<label class="field">Milchwunsch<select data-option="milk" data-id="' + it.id + '">' +
+        milkOptions(c).map(v => '<option value="' + esc(v) + '"' + (ch.milk === v ? " selected" : "") + '>' + esc(v) + '</option>').join("") +
+        '</select></label><div class="disclaimer milk-note"' + (ch.milk === "Kuhmilch" && (state.vegan || it.diet === "VG") ? "" : " hidden") + '>Mit Kuhmilch ist dieses Getränk nicht vegan.</div>';
+    }
+    return html + "</div>";
+  }
+
+  function buildMenu() {
+    $("menu-list").innerHTML = CAFES.map((c, index) =>
+      '<div data-cafe="' + c.id + '" class="cafe" style="' + vars(c) + '">' +
+        '<div class="cafe-header"><div class="cafe-kicker">CAFÉ 0' + (index + 1) + ' · ' + esc(c.distance) + '</div>' +
+        '<div class="cafe-title-row"><h3 class="cafe-name">' + esc(c.displayName) + '</h3><span class="branch">' + esc(c.branch) + '</span></div>' +
+        '<div class="tagline">' + esc(c.tagline) + '</div><div class="cafe-meta">' +
+        '<div><strong>Adresse:</strong> ' + esc(c.address) + '</div>' +
+        '<div class="meta-hours"><span class="hours ' + (c.confirmed ? "ok" : "check") + '">' + esc(c.hours) + '</span>' +
+        (!c.confirmed ? '<span class="muted">' + esc(c.regular) + '</span>' : "") + '</div>' +
+        '<div class="muted"><strong style="color:#2B211D">Pflanzenmilch:</strong> ' + esc(c.milks.join(" · ")) + '</div></div></div>' +
+        CATEGORIES.map((name, ci) => {
+          const group = ITEMS.filter(it => it.cafe === c.id && it.category === ci);
+          if (!group.length) return "";
+          return '<div data-category="' + ci + '"><h4 class="cat">' + esc(name) + '</h4><div class="items">' +
+            group.map(it =>
+              '<div data-item="' + it.id + '" class="item">' +
+                '<button type="button" class="item-button" data-toggle="' + it.id + '" aria-pressed="false">' +
+                  '<span aria-hidden="true" class="pick">+</span>' +
+                  '<span class="item-content"><span class="item-head"><span class="item-name">' + esc(it.name) + '</span>' + badge(it.diet) + '</span>' +
+                  '<span class="item-desc">' + esc(it.desc) + '</span></span>' +
+                '</button><div class="item-options"></div>' +
+              '</div>'
+            ).join("") + '</div></div>';
+        }).join("") +
+      '</div>'
+    ).join("");
+  }
+
+  function renderFilters() {
+    const chips = [{ id: "all", short: "Alle Cafés" }, ...CAFES];
+    $("cafe-filters").innerHTML = chips.map(c =>
+      '<button type="button" class="chip" data-filter-cafe="' + c.id + '" aria-pressed="' + (state.cafe === c.id) + '"' +
+      (c.accent ? ' style="--chip:' + esc(c.accent) + '"' : "") + '>' + esc(c.short) + '</button>'
+    ).join("");
+
+    let html = '<option value="all">Alle Kategorien</option>';
+    CATEGORIES.forEach((name, i) => {
+      const count = ITEMS.filter(it => matches(it, state.cafe, String(i), state.vegan)).length;
+      if (count) html += '<option value="' + i + '">' + esc(name) + ' (' + count + ')</option>';
+    });
+    $("category-filter").innerHTML = html;
+    $("category-filter").value = state.category;
+    $("vegan-toggle").setAttribute("aria-checked", String(state.vegan));
+    $("vegan-note").hidden = !state.vegan;
+
+    let visible = 0;
+    document.querySelectorAll("[data-cafe]").forEach(section => {
+      let cafeVisible = false;
+      section.querySelectorAll("[data-category]").forEach(group => {
+        let groupVisible = false;
+        group.querySelectorAll("[data-item]").forEach(el => {
+          const it = itemById.get(el.dataset.item);
+          const show = matches(it);
+          el.hidden = !show;
+          if (show) { visible++; groupVisible = true; cafeVisible = true; }
+          const note = el.querySelector(".milk-note");
+          if (note && state.choices[it.id]) note.hidden = !(state.choices[it.id].milk === "Kuhmilch" && (state.vegan || it.diet === "VG"));
+        });
+        group.hidden = !groupVisible;
+      });
+      section.hidden = !cafeVisible;
+    });
+    $("result-count").textContent = visible + (visible === 1 ? " Auswahlmöglichkeit" : " Auswahlmöglichkeiten");
+  }
+
+  function applyFilters(cf, cat, vg) {
+    state.cafe = cf;
+    state.vegan = vg;
+    state.category = ITEMS.some(it => matches(it, cf, cat, vg)) ? cat : "all";
+    renderFilters();
+    renderSummary();
+  }
+
+  function updateItem(it) {
+    const el = document.querySelector('[data-item="' + it.id + '"]');
+    const active = isSelected(it);
+    el.classList.toggle("active", active);
+    el.querySelector(".item-button").setAttribute("aria-pressed", String(active));
+    el.querySelector(".pick").textContent = active ? "✓" : "+";
+    el.querySelector(".item-options").innerHTML = optionsHTML(it);
+  }
+
+  function toggleItem(id) {
+    const it = itemById.get(id);
+    if (!it) return;
+    if (isSelected(it)) delete state.choices[id];
+    else state.choices[id] = { milk: STANDARD_MILK, variant: "" };
+    saveSelection();
+    updateItem(it);
+    renderSummary();
+  }
+
+  function orderText() {
+    const chosen = selectedItems();
+    const cafes = CAFES.filter(c => chosen.some(it => it.cafe === c.id));
+    return [
+      "Deine Wahl – Frühstück am 1. Januar 2027, London",
+      ...(state.time ? ["Wunschzeit: " + state.time + " Uhr (Londoner Ortszeit)"] : []),
+      ...cafes.flatMap(c => [
+        "",
+        c.name,
+        c.distance + " · " + hoursText(c),
+        c.address,
+        ...chosen.filter(it => it.cafe === c.id).map(it =>
+          "- " + it.name + " (" + dietText(it) + ")" + (detailText(it) ? " – " + detailText(it) : ""))
+      ])
+    ].join("\n");
+  }
+
+  function renderActions() {
+    const chosen = selectedItems();
+    const reset = '<button type="button" class="reset" data-action="reset">Auswahl zurücksetzen</button>';
+    let html = "";
+    if (chosen.length) {
+      html = '<div class="actions"><button type="button" class="action primary" data-action="copy">Als Text kopieren</button>' + reset +
+        (state.copy === "done" ? '<span role="status" class="status">Deine Auswahl wurde kopiert.</span>' : "") + '</div>';
+    } else if (state.time) {
+      html = '<div class="actions">' + reset + '</div>';
+    }
+    if (state.copy === "failed" && chosen.length) {
+      html += '<label class="field">Bitte diesen Text markieren und kopieren:<textarea id="copy-fallback" class="copy-fallback" readonly>' + esc(orderText()) + '</textarea></label>';
+    }
+    $("order-actions").innerHTML = html;
+    $("floating-wrap").hidden = !chosen.length;
+    $("floating-button").textContent = "Deine Wahl ansehen (" + chosen.length + ")";
+  }
+
+  function renderSummary() {
+    const chosen = selectedItems();
+    const cafes = CAFES.filter(c => chosen.some(it => it.cafe === c.id));
+    let html = cafes.map((c, i) =>
+      '<div data-summary-cafe="' + c.id + '" class="summary-cafe" style="' + vars(c) + '"><div>' +
+      '<h3 class="choice-group" style="color:' + esc(c.accent) + '">' + (i + 2) + ". " + esc(c.name) + '</h3>' +
+      '<div class="meta-hours"><span class="ov-dist">' + esc(c.distance) + '</span>' +
+      '<span class="hours ' + (c.confirmed ? "ok" : "check") + '">' + esc(c.hours) + '</span>' +
+      (!c.confirmed ? '<span class="regular">' + esc(c.regular) + '</span>' : "") + '</div>' +
+      '<div class="disclaimer" style="margin-top:5px">' + esc(c.address) + '</div>' +
+      (timeNote(c) ? '<div class="hours check" style="margin-top:6px">' + esc(timeNote(c)) + '</div>' : "") +
+      '</div><div class="summary-items">' +
+      chosen.filter(it => it.cafe === c.id).map(it =>
+        '<div class="summary-item"><span class="summary-check" aria-hidden="true">✓</span><div class="summary-text">' +
+        '<div class="item-name">' + esc(it.name) + '</div><div class="details">' + badge(it.diet) +
+        '<span>' + (it.diet === "VG" ? "vegan" : "vegetarisch") + (detailText(it) ? " · " + esc(detailText(it)) : "") + '</span></div></div>' +
+        '<button type="button" class="remove" data-toggle="' + it.id + '" aria-label="' + esc(it.name + " entfernen") + '">Entfernen</button></div>'
+      ).join("") + '</div></div>'
+    ).join("");
+    if (chosen.some(it => !matches(it))) {
+      html += '<button type="button" class="action" data-action="show-all">Alle ausgewählten Wünsche auf der Karte zeigen</button>';
+    }
+    $("summary-groups").innerHTML = html;
+    renderActions();
+  }
+
+  async function copyOrder() {
+    const text = orderText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        state.copy = "done";
+        renderActions();
+        return;
+      }
+    } catch {
+      // Try the legacy copy method below.
+    }
+    let ok = false;
+    const previousFocus = document.activeElement;
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      try {
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+      } finally {
+        area.remove();
+      }
+    } catch {
+      ok = false;
+    }
+    state.copy = ok ? "done" : "failed";
+    renderActions();
+    if (!ok) {
+      const fallback = $("copy-fallback");
+      if (fallback) { fallback.focus(); fallback.select(); }
+    } else if (previousFocus) {
+      const button = document.querySelector('[data-action="copy"]');
+      if (button) button.focus({ preventScroll: true });
+    }
+  }
+
+  function resetSelection() {
+    state.choices = {};
+    state.time = "";
+    state.copy = "idle";
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Reset the visible selection even when storage is unavailable.
+    }
+    $("desired-time").value = "";
+    ITEMS.forEach(updateItem);
+    renderSummary();
+  }
+
+  document.addEventListener("click", event => {
+    const target = event.target.closest("button");
+    if (!target) return;
+    if (target.hasAttribute("data-toggle")) {
+      toggleItem(target.dataset.toggle);
+    } else if (target.hasAttribute("data-filter-cafe")) {
+      const cf = target.dataset.filterCafe;
+      applyFilters(cf, state.category, state.vegan);
+      const replacement = document.querySelector('[data-filter-cafe="' + cf + '"]');
+      if (replacement) replacement.focus({ preventScroll: true });
+    } else if (target.dataset.action === "copy") {
+      copyOrder();
+    } else if (target.dataset.action === "reset") {
+      resetSelection();
+    } else if (target.dataset.action === "show-all") {
+      applyFilters("all", "all", false);
+      const first = selectedItems()[0];
+      if (first) document.querySelector('[data-item="' + first.id + '"]').scrollIntoView({ behavior: smooth(), block: "start" });
+    }
+  });
+
+  $("category-filter").addEventListener("change", e => applyFilters(state.cafe, e.target.value, state.vegan));
+  $("vegan-toggle").addEventListener("click", () => applyFilters(state.cafe, state.category, !state.vegan));
+  $("menu-list").addEventListener("change", e => {
+    const select = e.target.closest("select[data-option]");
+    if (!select) return;
+    const it = itemById.get(select.dataset.id);
+    if (!it || !isSelected(it)) return;
+    state.choices[it.id][select.dataset.option] = select.value;
+    saveSelection();
+    const note = select.closest("[data-item]").querySelector(".milk-note");
+    if (note) note.hidden = !(state.choices[it.id].milk === "Kuhmilch" && (state.vegan || it.diet === "VG"));
+    renderSummary();
+  });
+
+  function updateTime(value) {
+    if (state.time === value) return;
+    state.time = value;
+    saveSelection();
+    renderSummary();
+  }
+  $("desired-time").addEventListener("input", e => updateTime(e.target.value));
+  $("desired-time").addEventListener("change", e => updateTime(e.target.value));
+  $("floating-button").addEventListener("click", () => $("deine-wahl").scrollIntoView({ behavior: smooth(), block: "start" }));
+
+  renderOverview();
+  buildMenu();
+  ITEMS.forEach(updateItem);
+  $("desired-time").value = state.time;
+  renderFilters();
+  renderSummary();
+})();
+
+</script>
+</body>
+</html>
